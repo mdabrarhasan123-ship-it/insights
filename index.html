@@ -129,7 +129,8 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 #pl{position:fixed;inset:0;z-index:300;background:#0b0707;color:#eadfce;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .9s cubic-bezier(.8,0,.2,1)}#pl.out{transform:translateY(-100%)}#pl b{font:400 70px Anton}#pl span{font:400 22px 'JetBrains Mono',monospace;color:#8d8173}
 @media(max-width:900px){.pn,.nr .seg,.nr .btn{display:none}#mm .seg{display:flex}.mb{display:block}.ab,.cg,.spi{grid-template-columns:1fr}.sk{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.sb{grid-template-columns:30px 1fr 60px 16px}.sb em,.sb .chips,.sb .yr{display:none}.spi{padding-left:0}.wi{grid-template-columns:40px 1fr}.wi .tg,.wi p{grid-column:2}.wi .tg{grid-row:auto}.wr{grid-template-columns:36px 1fr}.wr .mt2{grid-column:2}.tn,.tn.r{width:100%;margin:0;padding:0 0 40px 30px;text-align:left}.ln{left:4px}.tn::before,.tn.r::before{left:0;right:auto}
 .hero{display:flex;flex-direction:column;justify-content:flex-end;padding-top:80px}.giant{top:90px}.pw{position:relative;left:0;margin:30vh auto 0;height:50vh;width:min(86vw,420px)}.hl,.hr,.sig{position:relative;left:auto;right:auto;bottom:auto;max-width:none;text-align:left;margin:20px clamp(20px,5vw,72px) 0}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.lm>span,.giant i,.pt{opacity:1;transform:none;filter:none}}
+                       }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.lm>span,.giant i,.pt{opacity:1;transform:none;filter:none}}
 </style></head><body>
 <div id="pl"><b></b><span>000</span></div><div id="pb"></div><div class="cd"></div><div class="cr"><span></span></div><div class="pv" id="pv"><img id="pvi" alt=""></div><div id="ts" role="status"></div>
 <div id="app"></div><div id="ov" hidden role="dialog" aria-modal="true"></div>
@@ -282,9 +283,21 @@ function render(){
 </div>`;
  const dd=[['web','web'],['software','sw'],['posters','po']].filter(x=>has(x[0])).map(x=>`<a href="#${x[0]}">${u(x[1])}</a>`).join('');
  const nav=`<header class="nv"><a class="mg" href="#home" aria-label="Home">${MONO}</a><nav class="pn" aria-label="Main"><i class="ind"></i>${links.map(l=>l[0]==='work'?`<div class="wk"><a href="${l[2]}" data-s="work">${u('work')}</a><div class="dd">${dd}</div></div>`:`<a href="${l[2]}" data-s="${l[0]}">${u(l[1])}</a>`).join('')}</nav><div class="nr">${seg}<a class="btn f mag" href="#contact">${u('hire')}</a><button class="mb" data-a="menu" aria-expanded="false">${u('menu')}</button></div></header><div id="mm">${links.map((l,i)=>`<a href="${l[2]}" data-a="menu" style="animation-delay:${i*70}ms">${u(l[1])}</a>`).join('')}<div class="nr">${seg}</div></div>`;
- const hero=`<section id="home" class="hero" aria-label="Home"><div class="giant d" id="gw" aria-hidden="true">${[...word].map((c,i)=>`<span><i style="--i:${i}">${c===' '?'&nbsp;':c}</i></span>`).join('')}</div><div class="pw" id="pw"><img class="pt" src="${C.hero.portrait}" alt="${nm}" onerror="this.onerror=null;this.src=sil()"></div><div class="ls" id="ls"></div>
- <div class="hl"><div class="rl"><div class="rt ser" id="rt">${I.roles.map(r=>`<div>${t(r)}</div>`).join('')}</div></div><p>${t(C.hero.intro)}</p><div class="bs"><a class="btn f mag" href="#${work?(has('web')?'web':has('software')?'software':'posters'):'about'}">${u('view')}</a><a class="btn mag" href="#contact">${u('talk')}</a></div></div>
  
+ const hero=`<section id="home" class="hero" aria-label="Home">
+ <div class="giant d" id="gw" aria-hidden="true">${[...word].map((c,i)=>`<span><i style="--i:${i}">${c===' '?'&nbsp;':c}</i></span>`).join('')}</div>
+ <div class="pw" id="pw"><img class="pt" src="${C.hero.portrait}" alt="${nm}" onerror="this.onerror=null;this.src=sil()"></div>
+ <div class="ls" id="ls"></div>
+ <div class="hl">
+ <div class="rl"><div class="rt ser" id="rt">${I.roles.map(r=>`<div>${t(r)}</div>`).join('')}</div></div>
+ <p>${t(C.hero.intro)}</p>
+ <div class="bs">
+ <a class="btn f mag" href="#${work?(has('web')?'web':has('software')?'software':'posters'):'about'}">${u('view')}</a>
+ <a class="btn mag" href="#contact">${u('talk')}</a>
+ </div>
+ </div>
+ </section>`;
+
  const mq=`<div class="mq" aria-hidden="true"><div class="mt" id="mt">${[0,1].map(()=>[u('web'),u('sw'),u('po'),u('wr')].map(w=>`<span>${w}</span>`).join('')).join('').repeat(2)}</div></div>`;
  const man=t(C.about.manifesto).split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
  const sk=C.skills,about=sec('about','about',`<p class="man" id="man">${man}</p><div class="ab"><div>${C.about.bio.map(b=>`<p>${t(b)}</p>`).join('')}${I.cv?`<div class="bs"><a class="btn f mag" href="${I.cv}" download>${u('cv')}</a></div>`:''}</div>${C.about.photo?im(C.about.photo,nm,'4/5'):''}</div>${has('stats')?`<div class="stats">${C.stats.map(s=>`<div class="rv"><b data-n="${s.value}">${s.value}</b><span class="mono">${t(s.label)}</span></div>`).join('')}</div>`:''}<div class="sk">${[['design','design'],['development','dev'],['writing','wrt']].map(g=>`<div><h4 class="mono">${u(g[1])}</h4>${(sk[g[0]]||[]).map(x=>`<span class="chip">${t(x)}</span>`).join('')}</div>`).join('')}</div>`);

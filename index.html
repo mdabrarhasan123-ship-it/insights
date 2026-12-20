@@ -3,9 +3,39 @@
 <link rel="icon" id="fav" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@0,500;1,500&family=Hind+Siliguri:wght@400;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Mrs+Saint+Delafield&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0707;--surface:#150d0d;--ink:#eadfce;--muted:#8d8173;--accent:#d7263d;--line:#ffffff1f;--glow:#3a0a1080}
-[data-t=crimson]{--bg:#7a0b14;--surface:#620910;--ink:#f6efe6;--muted:#d9b3b0;--accent:#ffd9c9;--line:#ffffff33;--glow:#0000}
-[data-t=ember]{--bg:#1c110b;--surface:#26170e;--ink:#f4e6d0;--muted:#a58c74;--accent:#f26a1b;--line:#ffffff1f;--glow:#5a210080}
+
+
+:root,
+[data-t=red]{
+  --bg:#0b0707;
+  --surface:#150d0d;
+  --ink:#eadfce;
+  --muted:#8d8173;
+  --accent:#e12b40;
+  --line:#ffffff1f;
+  --glow:#3a0a1080;
+}
+
+[data-t=green]{
+  --bg:#07110c;
+  --surface:#101d15;
+  --ink:#e5eee5;
+  --muted:#8b9e90;
+  --accent:#39a96b;
+  --line:#ffffff20;
+  --glow:#123b2380;
+}
+
+[data-t=orange]{
+  --bg:#160d07;
+  --surface:#24150c;
+  --ink:#f4e6d0;
+  --muted:#a58c74;
+  --accent:#f28a36;
+  --line:#ffffff20;
+  --glow:#5a210080;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{background:var(--bg) radial-gradient(60% 50% at 50% 0,var(--glow),transparent 70%) fixed;color:var(--ink);font:400 clamp(15px,1.05vw,17px)/1.6 Inter,Manrope,system-ui,sans-serif;overflow-x:hidden}
 html[lang=bn] body{font-family:'Hind Siliguri',Inter,sans-serif}
@@ -47,9 +77,9 @@ button.chip:hover,.chip.on{background:var(--ink);color:var(--bg)}
 .pw{position:absolute;left:50%;bottom:0;height:88vh;width:min(70vw,640px);margin-left:calc(min(70vw,640px)/-2);z-index:2;will-change:transform}
 .pt{width:100%;height:100%;object-fit:contain;object-position:bottom;opacity:0;filter:blur(18px)}.ready .pt{animation:fi 1.4s .3s forwards}@keyframes fi{to{opacity:1;filter:none}}
 .ls{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.6}
-.av{position:absolute;top:92px;left:clamp(20px,5vw,72px);z-index:5;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 14px}.av i{width:7px;height:7px;border-radius:50%;background:#35d07f;animation:pu 1.6s infinite}@keyframes pu{50%{box-shadow:0 0 0 7px #35d07f00;opacity:.5}0%{box-shadow:0 0 0 0 #35d07f99}}
+
 .hl{position:absolute;left:clamp(20px,5vw,72px);bottom:15vh;z-index:5;max-width:340px}.hl p{color:var(--muted);margin-top:10px}.rl{height:1.5em;overflow:hidden;font-size:clamp(22px,2.4vw,34px)}.rt{transition:transform .8s cubic-bezier(.7,0,.2,1)}.rt>div{height:1.5em}
-.hr{position:absolute;right:clamp(20px,5vw,72px);bottom:15vh;z-index:5;max-width:260px;text-align:right}.hr p{color:var(--muted);margin-bottom:12px}.spin{width:44px;height:44px;margin-left:auto;margin-bottom:10px;animation:rot 12s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+
 .sig{position:absolute;left:clamp(20px,5vw,72px);bottom:3vh;z-index:5;font:400 clamp(40px,5vw,70px)/1 'Mrs Saint Delafield',cursive;color:var(--accent)}
 .cue{position:absolute;left:50%;bottom:0;width:1px;height:8vh;background:linear-gradient(var(--ink),transparent);z-index:5;animation:cu 2s infinite}@keyframes cu{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* marquee */
@@ -98,7 +128,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .cd,.cr{position:fixed;top:0;left:0;z-index:200;pointer-events:none;display:none}.fc .cd,.fc .cr{display:flex}.fc *{cursor:none!important}.cd{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--accent)}.cr{width:36px;height:36px;margin:-18px;border-radius:50%;border:1px solid var(--ink);align-items:center;justify-content:center;transition:width .3s,height .3s,margin .3s,background .3s}.cr.b{width:84px;height:84px;margin:-42px;background:var(--accent);border-color:var(--accent)}.cr span{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--bg)}
 #pl{position:fixed;inset:0;z-index:300;background:#0b0707;color:#eadfce;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .9s cubic-bezier(.8,0,.2,1)}#pl.out{transform:translateY(-100%)}#pl b{font:400 70px Anton}#pl span{font:400 22px 'JetBrains Mono',monospace;color:#8d8173}
 @media(max-width:900px){.pn,.nr .seg,.nr .btn{display:none}#mm .seg{display:flex}.mb{display:block}.ab,.cg,.spi{grid-template-columns:1fr}.sk{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.sb{grid-template-columns:30px 1fr 60px 16px}.sb em,.sb .chips,.sb .yr{display:none}.spi{padding-left:0}.wi{grid-template-columns:40px 1fr}.wi .tg,.wi p{grid-column:2}.wi .tg{grid-row:auto}.wr{grid-template-columns:36px 1fr}.wr .mt2{grid-column:2}.tn,.tn.r{width:100%;margin:0;padding:0 0 40px 30px;text-align:left}.ln{left:4px}.tn::before,.tn.r::before{left:0;right:auto}
-.hero{display:flex;flex-direction:column;justify-content:flex-end;padding-top:80px}.giant{top:90px}.pw{position:relative;left:0;margin:30vh auto 0;height:50vh;width:min(86vw,420px)}.hl,.hr,.sig{position:relative;left:auto;right:auto;bottom:auto;max-width:none;text-align:left;margin:20px clamp(20px,5vw,72px) 0}.hr{text-align:left}.spin{margin-left:0}.av{top:70px}.cue{display:none}}
+.hero{display:flex;flex-direction:column;justify-content:flex-end;padding-top:80px}.giant{top:90px}.pw{position:relative;left:0;margin:30vh auto 0;height:50vh;width:min(86vw,420px)}.hl,.hr,.sig{position:relative;left:auto;right:auto;bottom:auto;max-width:none;text-align:left;margin:20px clamp(20px,5vw,72px) 0}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.lm>span,.giant i,.pt{opacity:1;transform:none;filter:none}}
 </style></head><body>
 <div id="pl"><b></b><span>000</span></div><div id="pb"></div><div class="cd"></div><div class="cr"><span></span></div><div class="pv" id="pv"><img id="pvi" alt=""></div><div id="ts" role="status"></div>
@@ -116,7 +146,7 @@ const G=(n,f)=>Array.from({length:n},(_,i)=>f(i+1,String(i+1).padStart(2,'0')));
 const C={
  identity:{name:"ABRAR HASAN",monogram:"AHS",roles:["Web Designer","Software Builder","Poster Designer","Writer"],tagline:"For the FUTURE",location:"Your City, Country",timezone:"UTC",email:"mdabrarhasan123@gmail.com",socials:[{label:"GitHub",url:"https://github.com/mdabrarhasan123-ship-it"},{label:"Facebook",url:"https://https://www.facebook.com/abrar.sanim0"},{label:"LinkedIn",url:"#"}],availability:"Available for projects",cv:"assets/cv.pdf"},
  seo:{title:"",description:"Portfolio: web, software, posters and writing.",ogImage:"assets/og.jpg"},
- defaults:{theme:"noir",language:"en"},
+defaults:{theme:"red",language:"en"},
  hero:{word:"ABRAR",portrait:"abrarsanim.png",intro:"For the FUTURE",descriptor:"Short descriptor here."},
  about:{manifesto:"I believe in turning ideas into meaningful work. Through technology, design, and writing, I explore possibilities, build solutions, and create things that communicate with purpose. I value curiosity, thoughtful execution, and the courage to think beyond the obvious.",bio:["I’m Abrar Hasan Sanim, a student at Dhaka College. with a growing interest in technology, design, communication, and creative expression. My work spans web design, software development, poster design, and creative writing. I enjoy exploring the intersection of creativity and technology, transforming abstract ideas into tangible projects.","Beyond my individual projects, I actively contribute to student-led initiatives and creative communities at Dhaka College. Through my involvement with the Dhaka College Photography Club and Dhaka College Business Club, I have worked on digital platforms, visual communication, content development, and collaborative projects. These experiences continue to shape my approach to leadership, problem-solving, and teamwork. I see every project as an opportunity to learn, experiment, and build something meaningful."],photo:"posterabrar.png"},
  stats:G(4,()=>({value:"14",label:"Label"})),
@@ -212,7 +242,10 @@ const U={home:['Home','হোম'],about:['About','পরিচিতি'],work:
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0'),md=(i,n)=>(i%n+n)%n;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FP=matchMedia('(pointer:fine)').matches&&!RM;
 const ST={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-let L=ST.g('lang')||C.defaults.language,TH=ST.g('theme')||C.defaults.theme,tm=[],E={};
+let L=ST.g('lang')||C.defaults.language;
+let TH=ST.g('theme')||C.defaults.theme;
+if(!['red','green','orange'].includes(TH)) TH='red';
+let tm=[],E={};
 const t=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[L]||v.en||''):(v==null?'':v);
 const u=k=>U[k][L==='bn'?1:0];
 const ph=(l,r)=>{const[w,h]=String(r||'3/4').split('/').map(Number),W=400,H=Math.round(W*h/w);return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="#120b0b"/><path d="M${W/2} 0V${H}M0 ${H/2}H${W}" stroke="#ffffff22"/><text x="50%" y="${H/2+22}" fill="#8d8173" font-family="monospace" font-size="11" text-anchor="middle">PLACEHOLDER: ${l}</text></svg>`)};
@@ -231,12 +264,27 @@ function render(){
  const sec=(id,k,body,extra='')=>`<section id="${id}" aria-labelledby="h-${id}"><div class="sh rv"><p class="mono">${N()} / ${u(k)}</p><h2 id="h-${id}" class="d"><span class="lm"><span>${u(k)}${extra}</span></span></h2></div>${body}</section>`;
  const work=has('web')||has('software')||has('posters');
  const links=[['home','home','#home'],['about','about','#about'],work&&['work','work','#'+(has('web')?'web':has('software')?'software':'posters')],has('writing')&&['writing','writing','#writing'],['contact','contact','#contact']].filter(Boolean);
- const seg=`<div class="seg lg"><button data-a="lg" data-v="en" class="${L==='en'?'on':''}">EN</button><button data-a="lg" data-v="bn" class="${L==='bn'?'on':''}">বাং</button></div><div class="seg th">${[['noir','#d7263d'],['crimson','#f6efe6'],['ember','#f26a1b']].map(x=>`<button data-a="th" data-v="${x[0]}" style="--c:${x[1]}" aria-label="${x[0]}" class="${TH===x[0]?'on':''}"></button>`).join('')}</div>`;
+ const seg=`<div class="seg th">
+  ${[
+    ['red','#e12b40'],
+    ['green','#39a96b'],
+    ['orange','#f28a36']
+  ].map(x=>`
+    <button
+      data-a="th"
+      data-v="${x[0]}"
+      style="--c:${x[1]}"
+      aria-label="${x[0]}"
+      title="${x[0]}"
+      class="${TH===x[0]?'on':''}">
+    </button>
+  `).join('')}
+</div>`;
  const dd=[['web','web'],['software','sw'],['posters','po']].filter(x=>has(x[0])).map(x=>`<a href="#${x[0]}">${u(x[1])}</a>`).join('');
  const nav=`<header class="nv"><a class="mg" href="#home" aria-label="Home">${MONO}</a><nav class="pn" aria-label="Main"><i class="ind"></i>${links.map(l=>l[0]==='work'?`<div class="wk"><a href="${l[2]}" data-s="work">${u('work')}</a><div class="dd">${dd}</div></div>`:`<a href="${l[2]}" data-s="${l[0]}">${u(l[1])}</a>`).join('')}</nav><div class="nr">${seg}<a class="btn f mag" href="#contact">${u('hire')}</a><button class="mb" data-a="menu" aria-expanded="false">${u('menu')}</button></div></header><div id="mm">${links.map((l,i)=>`<a href="${l[2]}" data-a="menu" style="animation-delay:${i*70}ms">${u(l[1])}</a>`).join('')}<div class="nr">${seg}</div></div>`;
- const hero=`<section id="home" class="hero" aria-label="Home"><div class="giant d" id="gw" aria-hidden="true">${[...word].map((c,i)=>`<span><i style="--i:${i}">${c===' '?'&nbsp;':c}</i></span>`).join('')}</div><div class="pw" id="pw"><img class="pt" src="${C.hero.portrait}" alt="${nm}" onerror="this.onerror=null;this.src=sil()"></div><div class="ls" id="ls"></div><div class="av mono"><i></i>${t(I.availability)}</div>
+ const hero=`<section id="home" class="hero" aria-label="Home"><div class="giant d" id="gw" aria-hidden="true">${[...word].map((c,i)=>`<span><i style="--i:${i}">${c===' '?'&nbsp;':c}</i></span>`).join('')}</div><div class="pw" id="pw"><img class="pt" src="${C.hero.portrait}" alt="${nm}" onerror="this.onerror=null;this.src=sil()"></div><div class="ls" id="ls"></div>
  <div class="hl"><div class="rl"><div class="rt ser" id="rt">${I.roles.map(r=>`<div>${t(r)}</div>`).join('')}</div></div><p>${t(C.hero.intro)}</p><div class="bs"><a class="btn f mag" href="#${work?(has('web')?'web':has('software')?'software':'posters'):'about'}">${u('view')}</a><a class="btn mag" href="#contact">${u('talk')}</a></div></div>
- <div class="hr"><svg class="spin" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-dasharray="3 4"/></svg><p>${t(C.hero.descriptor)}</p><p class="mono">${u('based')} ${t(I.location)}<br>${u('ww')}<br><span class="lt"></span></p></div><div class="sig" aria-hidden="true">${nm}</div><i class="cue"></i></section>`;
+ 
  const mq=`<div class="mq" aria-hidden="true"><div class="mt" id="mt">${[0,1].map(()=>[u('web'),u('sw'),u('po'),u('wr')].map(w=>`<span>${w}</span>`).join('')).join('').repeat(2)}</div></div>`;
  const man=t(C.about.manifesto).split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
  const sk=C.skills,about=sec('about','about',`<p class="man" id="man">${man}</p><div class="ab"><div>${C.about.bio.map(b=>`<p>${t(b)}</p>`).join('')}${I.cv?`<div class="bs"><a class="btn f mag" href="${I.cv}" download>${u('cv')}</a></div>`:''}</div>${C.about.photo?im(C.about.photo,nm,'4/5'):''}</div>${has('stats')?`<div class="stats">${C.stats.map(s=>`<div class="rv"><b data-n="${s.value}">${s.value}</b><span class="mono">${t(s.label)}</span></div>`).join('')}</div>`:''}<div class="sk">${[['design','design'],['development','dev'],['writing','wrt']].map(g=>`<div><h4 class="mono">${u(g[1])}</h4>${(sk[g[0]]||[]).map(x=>`<span class="chip">${t(x)}</span>`).join('')}</div>`).join('')}</div>`);
@@ -249,7 +297,7 @@ function render(){
  const po=has('posters')?sec('posters','po',`<div class="ph2"><div class="fl" style="margin:0">${cats.length>1?['__all',...cats].map((g,i)=>`<button class="chip ${i?'':'on'}" data-a="pc" data-v="${g}">${g==='__all'?u('all'):g}</button>`).join(''):''}</div><div class="ra"><button class="btn" data-a="rail" data-v="-1" aria-label="${u('prev')}">←</button><button class="btn" data-a="rail" data-v="1" aria-label="${u('next')}">→</button></div></div><div class="rail" id="rail" data-c="Drag">${C.posters.map((p,i)=>`<figure class="po" data-cat="${t(p.category)}" data-a="po" data-v="${i}" data-c="View" tabindex="0" role="button"><div class="fr"><img src="${p.src}" alt="${t(p.title)}" data-r="${p.ratio||'3/4'}" data-l="${p.src}" onerror="this.onerror=null;this.src=ph(this.dataset.l,this.dataset.r)"></div><figcaption class="mono">${pad(i+1)} ${t(p.title)} ${p.year}</figcaption></figure>`).join('')}</div><div class="pbar"><i id="pgb"></i></div>`,` (${pad(C.posters.length)})`):'';
  const wr=has('writing')?sec('writing','wr',C.writing.map((w,i)=>`<article class="wi rv" data-a="wr" data-v="${i}" data-c="Read" tabindex="0" role="button"><span class="mono">${pad(i+1)}</span><h3 class="ser">${t(w.title)}</h3><div class="mono tg"><span>${U.form[w.form]?U.form[w.form][L==='bn'?1:0]:w.form}</span><span>${w.lang.toUpperCase()}</span><span>${w.date}</span></div><p>${t(w.excerpt)}</p><span class="mono">${mins(w)?mins(w)+' '+u('min'):''}</span></article>`).join('')):'';
  const jo=has('journey')?sec('journey','jo',`<div class="tl rv" id="tl"><i class="ln"></i>${C.journey.map((j,i)=>`<div class="tn ${i%2?'r':''}"><span class="mono">${j.years}</span><h3>${t(j.title)}</h3><p class="mono">${t(j.org)}</p><p>${t(j.note)}</p></div>`).join('')}</div>`):'';
- const ct=`<section id="contact" aria-labelledby="h-contact"><p class="mono rv">${N()} / ${u('contact')}</p><h2 id="h-contact" class="d big" style="margin-top:20px">${t(C.contact.headline).split(' ').map(w=>`<span class="cw">${w}</span>`).join('')}</h2><a class="em" id="em" href="mailto:${I.email}" data-a="cp" data-c="Copy">${I.email}</a><div class="cg"><div class="so">${I.socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join('')}<p class="mono" style="margin-top:24px;color:var(--muted)">${t(I.availability)} / <span class="lt"></span></p></div><form id="cf"><input name="n" placeholder="${u('name')}" required aria-label="${u('name')}"><input name="e" type="email" placeholder="${u('mail')}" required aria-label="${u('mail')}"><textarea name="m" rows="4" placeholder="${u('msg')}" required aria-label="${u('msg')}"></textarea><button class="btn f mag" type="submit">${u('send')}</button></form></div></section>`;
+ const ct=`<section id="contact" aria-labelledby="h-contact"><p class="mono rv">${N()} / ${u('contact')}</p><h2 id="h-contact" class="d big" style="margin-top:20px">${t(C.contact.headline).split(' ').map(w=>`<span class="cw">${w}</span>`).join('')}</h2><a class="em" id="em" href="mailto:${I.email}" data-a="cp" data-c="Copy">${I.email}</a><div class="cg"><div class="so">${I.socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join('')}</div><form id="cf"><input name="n" placeholder="${u('name')}" required aria-label="${u('name')}"><input name="e" type="email" placeholder="${u('mail')}" required aria-label="${u('mail')}"><textarea name="m" rows="4" placeholder="${u('msg')}" required aria-label="${u('msg')}"></textarea><button class="btn f mag" type="submit">${u('send')}</button></form></div></section>`;
  const ft=`<footer class="mono"><span>(c) ${new Date().getFullYear()} ${nm}</span><a href="#home" data-a="top">${u('top')}</a></footer>`;
  $('#app').innerHTML=nav+`<main>${hero}${mq}${about}${svc}${web}${sw}${po}${wr}${jo}${ct}</main>`+ft;
  init();

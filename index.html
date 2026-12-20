@@ -73,7 +73,7 @@ button.chip:hover,.chip.on{background:var(--ink);color:var(--bg)}
 .sp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}.sr.o .sp{grid-template-rows:1fr}.sp>div{overflow:hidden}.spi{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:10px 0 30px 50px}.spi img{width:100%;object-fit:cover}.spi ul{margin:12px 0 0 18px;color:var(--muted)}.sr.o .sb span:last-child{transform:rotate(90deg)}
 /* posters */
 .ph2{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
-.rail{display:flex;gap:clamp(16px,2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0 20px}.rail::-webkit-scrollbar{display:none}.rail.dr{scroll-snap-type:none;cursor:grabbing}
+.rail{display:flex;gap:clamp(16px,2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0 20px}.rail::-webkit-scrollbar{display:none}.rail.dr{scroll-snap-type:none;cursor:grabbing}.rail.au{scroll-snap-type:none}
 .po{flex:none;scroll-snap-align:start;perspective:900px}.po[hidden]{display:none}.fr{display:block;width:fit-content;border:1px solid var(--line);padding:6px;background:var(--surface);transition:transform .3s,box-shadow .3s;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateY(var(--ty,0))}.po:hover .fr{--ty:-6px;box-shadow:0 20px 40px #0008}.fr img{display:block;height:clamp(300px,58vh,540px);width:auto;max-width:86vw;user-select:none;-webkit-user-drag:none}@media(max-width:700px){.fr img{height:auto;max-height:clamp(300px,58vh,540px)}}.po figcaption{width:0;min-width:100%}
 /* writing */
 .wi{display:grid;grid-template-columns:60px 1.4fr 1fr 80px;gap:20px;align-items:baseline;padding:30px 0;border-top:1px solid var(--line);position:relative;cursor:pointer}.wi:last-child{border-bottom:1px solid var(--line)}.wi h3{font-size:clamp(28px,4.2vw,62px);line-height:1.05;transition:.3s}.wi:hover h3{font-style:italic;color:var(--accent)}.wi p{color:var(--muted);grid-column:2/3}.wi .tg{grid-column:3/4;grid-row:1}.wi .tg span{display:inline-block;margin-right:12px;color:var(--muted)}
@@ -124,7 +124,17 @@ const C={
  services:[["Web Design","web"],["Software","software"],["Poster & Graphic Design","posters"],["Creative Writing","writing"]].map(s=>({title:s[0],text:"Short description here.",deliverables:["Deliverable","Deliverable"],target:s[1]})),
  web:G(4,(n,p)=>({slug:"project-"+p,title:"Project Title "+p,year:"0000",role:"Role",stack:["Stack","Stack"],summary:"Short description here.",cover:`assets/web/project-${p}/cover.jpg`,screens:[`assets/web/project-${p}/shot-1.jpg`,`assets/web/project-${p}/shot-2.jpg`],liveUrl:"",repoUrl:"",ratio:"16/10"})),
  software:G(5,(n,p)=>({slug:"software-"+p,name:"Software "+p,summary:"Short description here.",tags:[["Web App","Desktop","Mobile","Tool","Open Source"][n-1]],stack:["Stack","Stack"],status:["Live","In progress","Archived","Live","In progress"][n-1],year:"0000",image:`assets/software/software-${p}.jpg`,features:["Feature here","Feature here"],liveUrl:"",repoUrl:"",docsUrl:""})),
- posters:G(9,n=>({src:`poster${n}.png`,title:"Poster Title "+n,year:"0000",tools:"Tool",note:"Short note here.",category:"Category A",ratio:"3/4"})),
+ posters:[
+  {src:"poster1.png",title:"Rule of Third",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},
+  {src:"poster2.png",title:"Quality vs Quantity",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},
+  {src:"poster3.png",title:"Humayun Ahmed",year:"2026",tools:"Pinterest+Canva",category:"Self creation"},
+  {src:"poster4.png",title:"Art of reflection",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},
+  {src:"poster5.png",title:"Smile Please",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},
+  {src:"poster6.png",title:"Contest Winner",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},
+  {src:"poster7.png",title:"Marketing",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},
+  {src:"poster8.png",title:"Remembering",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},
+  {src:"poster9.png",title:"Bijoy Dibosh",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},
+ ],
  writing:[["poem","en"],["story","bn"],["essay","en"],["micro","bn"]].map((x,i)=>({slug:"piece-0"+(i+1),title:x[1]==="bn"?{en:"Title 0"+(i+1),bn:"শিরোনাম ০"+(i+1)}:"Title 0"+(i+1),form:x[0],lang:x[1],date:"0000-00-00",excerpt:x[1]==="bn"?"এখানে বাংলা লেখার অংশ বসবে।":"Short excerpt here.",text:x[1]==="bn"?["এখানে বাংলা লেখা বসবে।","এখানে আরেকটি অনুচ্ছেদ বসবে।"]:["Placeholder line one.\nPlaceholder line two.","Second paragraph here."]})),
  journey:G(4,()=>({years:"0000 - 0000",title:"Title",org:"Organization",note:"One line here."})),
  contact:{headline:"Let's build something."}
@@ -188,7 +198,7 @@ function init(){
   addEventListener('pointermove',e=>{if(!dn)return;if(Math.abs(e.clientX-sx)>4)r.classList.add('dr');r.scrollLeft=sl-(e.clientX-sx);v=lx-e.clientX;lx=e.clientX});
   addEventListener('pointerup',()=>{if(!dn)return;dn=0;(function f(){if(Math.abs(v)<.5){r.classList.remove('dr');return}r.scrollLeft+=v;v*=.93;requestAnimationFrame(f)})()});
   r.addEventListener('click',e=>{if(r.dataset.m==='1'){e.stopPropagation();e.preventDefault()}},true);r.addEventListener('pointermove',e=>{r.dataset.m=r.classList.contains('dr')?'1':'0'});r.addEventListener('pointerdown',()=>r.dataset.m='0');
-  r.addEventListener('scroll',()=>{E.pgb.style.width=(r.scrollLeft/Math.max(1,r.scrollWidth-r.clientWidth)*100)+'%'},{passive:true});r.dispatchEvent(new Event('scroll'))}
+  r.addEventListener('scroll',()=>{E.pgb.style.width=(r.scrollLeft/Math.max(1,r.scrollWidth-r.clientWidth)*100)+'%'},{passive:true});r.dispatchEvent(new Event('scroll'));if(!RM){let ps=0,hv=0,hb=0;const ra=$('.ra');r.addEventListener('pointerenter',()=>hv=1);r.addEventListener('pointerleave',()=>hv=0);r.addEventListener('pointerdown',()=>hv=1);addEventListener('pointerup',()=>hv=0);r.addEventListener('focusin',()=>hv=1);r.addEventListener('focusout',()=>hv=0);ra.addEventListener('pointerenter',()=>hb=1);ra.addEventListener('pointerleave',()=>hb=0);(function au(){if(!r.isConnected)return;if(!hv&&!hb&&ov.hidden&&!r.classList.contains('dr')){if(Math.abs(r.scrollLeft-ps)>2)ps=r.scrollLeft;ps+=.8;if(ps>=r.scrollWidth-r.clientWidth-1)ps=0;r.classList.add('au');r.scrollLeft=ps}else{ps=r.scrollLeft;r.classList.remove('au')}requestAnimationFrame(au)})()}}
  onS();
 }
 /* overlays */

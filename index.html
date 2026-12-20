@@ -122,7 +122,75 @@ const C={
  stats:G(4,()=>({value:"14",label:"Label"})),
  skills:{design:["Canva","Photoshop"],development:["VS code","Github"],writing:["Google Doc","Notepad"]},
  services:[["Web Design","web"],["Software","software"],["Poster & Graphic Design","posters"],["Creative Writing","writing"]].map(s=>({title:s[0],text:"Short description here.",deliverables:["Deliverable","Deliverable"],target:s[1]})),
- web:G(4,(n,p)=>({slug:"project-"+p,title:"Project Title "+p,year:"0000",role:"Role",stack:["Stack","Stack"],summary:"Short description here.",cover:`assets/web/project-${p}/cover.jpg`,screens:[`assets/web/project-${p}/shot-1.jpg`,`assets/web/project-${p}/shot-2.jpg`],liveUrl:"",repoUrl:"",ratio:"16/10"})),
+ 
+web:[
+  {
+    slug:"talent-hunt",
+    title:"DCPC Talent Hunt",
+    year:"2026",
+    role:"Web Design & Development",
+    stack:["HTML","CSS","JavaScript"],
+    summary:"A digital platform for discovering and showcasing creative talents through Dhaka College Photography Club.",
+    cover:"talenthunt.png",
+    screens:["talenthunt1.png","talenthunt2.png"],
+    liveUrl:"https://talent-hunt-pi.vercel.app",
+    repoUrl:"",
+    ratio:"16/10"
+  },
+  {
+    slug:"itiborno",
+    title:"Itiborno",
+    year:"2026",
+    role:"Web Design & Development",
+    stack:["HTML","CSS","JavaScript"],
+    summary:"A digital publication platform built around literature, ideas, writing and thoughtful expression.",
+    cover:"itiborno.png",
+    screens:["itiborno1.png","itiborno2.png"],
+    liveUrl:"https://itiborno.vercel.app/",
+    repoUrl:"",
+    ratio:"16/10"
+  },
+  {
+    slug:"weekly-contest",
+    title:"DCPC Weekly Contest",
+    year:"2026",
+    role:"Web Design & Development",
+    stack:["HTML","CSS","JavaScript"],
+    summary:"A photography competition platform designed to manage weekly creative challenges and showcase participants' work.",
+    cover:"contest.png",
+    screens:["contest1.png","contest2.png"],
+    liveUrl:"https://dcpc-weekly-contest.vercel.app",
+    repoUrl:"",
+    ratio:"16/10"
+  },
+  {
+    slug:"sr-recruitment",
+    title:"DCPC Section Representative Recruitment",
+    year:"2026",
+    role:"Web Design & Development",
+    stack:["HTML","CSS","JavaScript"],
+    summary:"An online recruitment form designed to collect and organise applications for the Photography Club's section representatives.",
+    cover:"srrecruitment.png",
+    screens:["srrecruitment1.png","srrecruitment2.png"],
+    liveUrl:"https://dcpc-section-representative-form.vercel.app",
+    repoUrl:"",
+    ratio:"16/10"
+  },
+  {
+    slug:"personal-portfolio",
+    title:"Personal Portfolio",
+    year:"2026",
+    role:"Personal Project",
+    stack:["HTML","CSS","JavaScript"],
+    summary:"A personal digital portfolio presenting selected works, creative projects and digital development.",
+    cover:"ownportfolio.png",
+    screens:["ownportfolio1.png","ownportfolio2.png"],
+    liveUrl:"https://organisedport.vercel.app/",
+    repoUrl:"",
+    ratio:"16/10"
+  }
+],
+
  software:G(5,(n,p)=>({slug:"software-"+p,name:"Software "+p,summary:"Short description here.",tags:[["Web App","Desktop","Mobile","Tool","Open Source"][n-1]],stack:["Stack","Stack"],status:["Live","In progress","Archived","Live","In progress"][n-1],year:"0000",image:`assets/software/software-${p}.jpg`,features:["Feature here","Feature here"],liveUrl:"",repoUrl:"",docsUrl:""})),
  posters:[
   {src:"poster1.png",title:"Rule of Third",year:"2026",tools:"Pinterest+Canva",category:"Club Poster"},

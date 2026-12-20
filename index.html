@@ -6,14 +6,14 @@
 
 
 :root,
-[data-t=red]{
-  --bg:#160609;
-  --surface:#250a10;
-  --ink:#fff0f0;
-  --muted:#c18b91;
-  --accent:#ff304f;
-  --line:#ffffff24;
-  --glow:#8b102580;
+[data-t=red] {
+  --bg: #4b0b18;
+  --surface: #641323;
+  --ink: #fff2f3;
+  --muted: #e0a0aa;
+  --accent: #ff526d;
+  --line: #ffffff35;
+  --glow: #c51f4580;
 }
 
 [data-t=green]{
@@ -39,7 +39,18 @@
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{background:var(--bg) radial-gradient(60% 50% at 50% 0,var(--glow),transparent 70%) fixed;color:var(--ink);font:400 clamp(15px,1.05vw,17px)/1.6 Inter,Manrope,system-ui,sans-serif;overflow-x:hidden}
 html[lang=bn] body{font-family:'Hind Siliguri',Inter,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 50%,#000b 100%)}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    transparent 65%,
+    #0003 100%
+  );
+}
 body::after{content:"";position:fixed;inset:0;z-index:91;pointer-events:none;opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -120,7 +131,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 /* overlays */
 #ov{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg)}#ov[hidden]{display:none}#ov .x{position:fixed;top:16px;right:calc(20px + var(--sw,0px));z-index:5;background:var(--bg)}
 .cs .cv{width:100%;max-height:70vh;object-fit:cover}.in2{padding:40px clamp(20px,5vw,72px) 80px;max-width:1100px;margin:0 auto}.in2 h2{font-size:clamp(50px,9vw,130px);margin-bottom:20px}.mg2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-block:1px solid var(--line);padding:16px 0}.mg2 b{display:block;color:var(--muted);font-weight:500}.sm{font-size:clamp(18px,1.6vw,24px);margin:30px 0;max-width:60ch}.shot{width:100%;margin-bottom:16px;object-fit:cover}.pnx{display:flex;justify-content:space-between;margin-top:50px}
-#ov.lbx{background:#000e;display:flex;align-items:center;justify-content:center;overflow:hidden}.lb{text-align:center;color:#eadfce}.lb img{margin:0 auto 14px;max-width:88vw;max-height:76vh;object-fit:contain;touch-action:pan-y}.ar{position:fixed;top:50%;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid #fff4;background:#000a;color:#fff;font-size:20px}.ar.l{left:14px}.ar.r{right:14px}
+#ov.lbx{background: var(--bg);e;display:flex;align-items:center;justify-content:center;overflow:hidden}.lb{text-align:center;color:#eadfce}.lb img{margin:0 auto 14px;max-width:88vw;max-height:76vh;object-fit:contain;touch-action:pan-y}.ar{position:fixed;top:50%;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid #fff4;background:#000a;color:#fff;font-size:20px}.ar.l{left:14px}.ar.r{right:14px}
 #ov.rd{background:#000a}.rdp{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--surface);overflow:auto;padding:70px clamp(20px,5vw,60px) 80px;animation:sl .5s cubic-bezier(.2,.8,.2,1)}@keyframes sl{from{transform:translateX(100%)}}
 .rdp .bd{max-width:62ch;font:400 var(--fs,19px)/1.85 'Bodoni Moda','Noto Serif Bengali',Georgia,serif}.rdp .bd p{margin-bottom:1.1em}.rdp .bd.poem p{white-space:pre-line}html[lang=bn] .rdp .bd,.rdp .bd.bn{font-family:'Noto Serif Bengali',serif}.rdp h2{font-size:clamp(34px,5vw,60px);line-height:1.1;margin:14px 0 24px}
 .rb{position:fixed;top:0;right:0;height:2px;background:var(--accent);width:0;z-index:6}.rtl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}.rtl .btn{padding:8px 14px}

@@ -160,9 +160,29 @@ const C={
  seo:{title:"",description:"Portfolio: web, software, posters and writing.",ogImage:"assets/og.jpg"},
 defaults:{theme:"red",language:"en"},
  hero:{word:"ABRAR",portrait:"abrarsanim.png",intro:"For the FUTURE",descriptor:"Short descriptor here."},
- about:{manifesto:"I believe in turning ideas into meaningful work. Through technology, design, and writing, I explore possibilities, build solutions, and create things that communicate with purpose. I value curiosity, thoughtful execution, and the courage to think beyond the obvious.",bio:["I’m Abrar Hasan Sanim, a student at Dhaka College. with a growing interest in technology, design, communication, and creative expression. My work spans web design, software development, poster design, and creative writing. I enjoy exploring the intersection of creativity and technology, transforming abstract ideas into tangible projects.","Beyond my individual projects, I actively contribute to student-led initiatives and creative communities at Dhaka College. Through my involvement with the Dhaka College Photography Club and Dhaka College Business Club, I have worked on digital platforms, visual communication, content development, and collaborative projects. These experiences continue to shape my approach to leadership, problem-solving, and teamwork. I see every project as an opportunity to learn, experiment, and build something meaningful."],photo:"posterabrar.png"},
- stats:G(4,()=>({value:"14",label:"Label"})),
- skills:{design:["Canva","Photoshop"],development:["VS code","Github"],writing:["Google Doc","Notepad"]},
+about:{
+  manifesto:{
+    en:"I am interested in the space where technology meets ideas. I explore, design and build digital experiences — turning concepts into functional products through code, structured thinking and creative problem-solving.",
+    bn:"প্রযুক্তি ও চিন্তার সংযোগস্থল আমাকে আকর্ষণ করে। ধারণাকে কার্যকর ডিজিটাল পণ্যে রূপ দিতে অনুসন্ধান করি, নকশা করি এবং নির্মাণ করি—কোড, সুশৃঙ্খল চিন্তা ও সৃজনশীল সমস্যা সমাধানের মাধ্যমে।"
+  },
+  bio:[
+    {
+      en:"I’m Abrar Hasan Sanim, a Business Studies student at Dhaka College with a growing interest in technology and digital product development. My work includes building websites, experimenting with software applications and exploring how digital tools can make everyday processes more organised and accessible. I’m particularly interested in front-end development, interface design and the logic behind useful software.",
+      bn:"আমি আব্রার হাসান সানিম, ঢাকা কলেজের ব্যবসায় শিক্ষা বিভাগের শিক্ষার্থী। প্রযুক্তি ও ডিজিটাল পণ্য নির্মাণের প্রতি আমার আগ্রহ ক্রমশ বিস্তৃত হচ্ছে। ওয়েবসাইট তৈরি, সফটওয়্যার অ্যাপ্লিকেশন নিয়ে পরীক্ষা-নিরীক্ষা এবং দৈনন্দিন কাজকে আরও সুসংগঠিত ও সহজলভ্য করার জন্য ডিজিটাল প্রযুক্তির প্রয়োগ—এসব নিয়েই আমার কাজ। বিশেষ আগ্রহ রয়েছে ফ্রন্ট-এন্ড ডেভেলপমেন্ট, ইন্টারফেস ডিজাইন এবং কার্যকর সফটওয়্যারের অন্তর্নিহিত যুক্তি নিয়ে।"
+    },
+    {
+      en:"Beyond coding, I work with visual communication, writing and student-led initiatives. My involvement with the Dhaka College Photography Club and Dhaka College Business Club has given me opportunities to contribute to digital platforms, creative projects, content development and team coordination. I approach each project as a learning process — understanding the problem, exploring possible solutions and improving through implementation.",
+      bn:"কোডিংয়ের বাইরেও ভিজ্যুয়াল কমিউনিকেশন, লেখালেখি এবং শিক্ষার্থীদের উদ্যোগে কাজ করি। ঢাকা কলেজ ফটোগ্রাফি ক্লাব ও ঢাকা কলেজ বিজনেস ক্লাবের সঙ্গে সম্পৃক্ততার মাধ্যমে ডিজিটাল প্ল্যাটফর্ম, সৃজনশীল প্রকল্প, কনটেন্ট নির্মাণ এবং দলীয় সমন্বয়ের কাজে যুক্ত হওয়ার সুযোগ হয়েছে। প্রতিটি প্রকল্পকে আমি শেখার একটি প্রক্রিয়া হিসেবে দেখি—সমস্যাটি বোঝা, সম্ভাব্য সমাধান অনুসন্ধান এবং বাস্তবায়নের মাধ্যমে ক্রমাগত উন্নতি করা।"
+    }
+  ],
+  photo:"posterabrar.png"
+},
+ stats:[],
+ skills:{
+  design:["Visual Communication","Poster Design","Canva","Photoshop"],
+  development:["HTML","CSS","JavaScript","GitHub","Vercel","Firebase"],
+  writing:["Research","Essay Writing","Content Development","Creative Writing"]
+},
  services:[["Web Design","web"],["Software","software"],["Poster & Graphic Design","posters"],["Creative Writing","writing"]].map(s=>({title:s[0],text:"Short description here.",deliverables:["Deliverable","Deliverable"],target:s[1]})),
  
 web:[

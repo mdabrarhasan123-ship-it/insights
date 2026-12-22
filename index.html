@@ -457,6 +457,94 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   }
 }
 
+/* ===== cinematic composition refinement ===== */
+
+/* Background typography */
+#intro .iw{
+  top:22vh;
+  font-size:18vw;
+  transform:scaleY(1.35);
+  opacity:.24;
+  z-index:0;
+}
+
+/* Portrait framing */
+#intro .ip{
+  height:80vh;
+  transform:translateX(-7vw);
+  filter:
+    drop-shadow(0 0 18px #ffffff20)
+    drop-shadow(5px 0 24px var(--accent));
+}
+
+/* Name and identity */
+#intro .iname{
+  left:64%;
+  top:30vh;
+  width:30%;
+  z-index:3;
+}
+
+/* Stronger readability */
+#intro .iglass{
+  background:rgba(35,0,14,.72);
+  border:1px solid #ffffff35;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 15px 50px #00000025;
+}
+
+/* Statistics */
+#intro .istat{
+  left:5%;
+  top:34vh;
+  width:23%;
+  z-index:3;
+}
+
+/* Services */
+#intro .ido{
+  left:5%;
+  top:63vh;
+  width:25%;
+  z-index:3;
+}
+
+/* Mobile composition */
+@media(max-width:900px){
+  #intro .iw{
+    top:16vh;
+    font-size:25vw;
+    opacity:.2;
+  }
+
+  #intro .ip{
+    height:62vh;
+    transform:none;
+  }
+
+  #intro .iname{
+    left:6%;
+    width:88%;
+    top:auto;
+    bottom:8vh;
+  }
+
+  #intro .istat{
+    left:6%;
+    top:auto;
+    bottom:35vh;
+    width:55%;
+  }
+
+  #intro .ido{
+    left:6%;
+    top:auto;
+    bottom:8vh;
+    width:88%;
+  }
+}
+
 </style></head><body>
 <div id="intro" hidden></div><div id="pb"></div><div class="cd"></div><div class="cr"><span></span></div><div class="pv" id="pv"><img id="pvi" alt=""></div><div id="ts" role="status"></div>
 <div id="app"></div><div id="ov" hidden role="dialog" aria-modal="true"></div>
@@ -1024,44 +1112,143 @@ if(window.TextPlugin) gsap.registerPlugin(window.TextPlugin);
   const s=audio.createBufferSource(),f=audio.createBiquadFilter();s.buffer=b;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(250,n);f.frequency.exponentialRampToValueAtTime(2800,n+.6);
   g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(.22,n+.3);g.gain.exponentialRampToValueAtTime(.001,n+.7);s.connect(f).connect(g);s.start(n)};
 
- /* timeline */
- const cnt={v:0},cam=(s,x)=>({scale:small?1.04:s,xPercent:small?0:x,duration:1.2,ease:'power3.inOut'});
- const inn={opacity:1,y:0,filter:'blur(0px)',duration:.7,ease:'power3.out'};
- gsap.set(qa('.ib'),{opacity:0,y:30,filter:'blur(14px)'});
- const tl=gsap.timeline({paused:true,onComplete:()=>finish()});
- const cue=(type,at)=>tl.call(()=>{if(tl.time()>=last)sfx(type)},null,at);
- tl.from(q('.isub'),{opacity:0,y:-20,duration:.6},0)
-  .from(qa('.iw i'),{opacity:0,yPercent:40,duration:.6,stagger:.07,ease:'power3.out'},0)
-  .to(qa('.iw i'),{backgroundPosition:'0% 0%',duration:.6,stagger:.07},.3)
-  .from(q('.ipw'),{yPercent:105,duration:1.1,ease:'power4.out'},.7)
-  .fromTo(q('.isweep'),{x:'-60vw'},{x:'160vw',duration:1.4,ease:'power2.inOut'},1)
-.to(q('.ic'),cam(1.18,-5),1.7)
-.to(q('.iname'),inn,1.9)
+
+/* ===== cinematic timeline: slow & focused ===== */
+
+const cnt={v:0};
+
+const cam=(s,x)=>({
+  scale:small?1.04:s,
+  xPercent:small?0:x,
+  duration:2,
+  ease:'power3.inOut'
+});
+
+const inn={
+  opacity:1,
+  y:0,
+  filter:'blur(0px)',
+  duration:1.1,
+  ease:'power3.out'
+};
+
+gsap.set(qa('.ib'),{
+  opacity:0,
+  y:35,
+  filter:'blur(12px)'
+});
+
+const tl=gsap.timeline({
+  paused:true,
+  onComplete:()=>finish()
+});
+
+/* Scene 1 — Typography */
+tl.from(q('.isub'),{
+  opacity:0,
+  y:-20,
+  duration:1.2,
+  ease:'power2.out'
+},0)
+
+.from(qa('.iw i'),{
+  opacity:0,
+  yPercent:35,
+  stagger:.13,
+  duration:1.2,
+  ease:'power3.out'
+},.5)
+
+.to(qa('.iw i'),{
+  backgroundPosition:'0% 0%',
+  stagger:.12,
+  duration:1.5,
+  ease:'power2.out'
+},.8)
+
+/* Scene 2 — Portrait reveal */
+.from(q('.ipw'),{
+  yPercent:100,
+  opacity:0,
+  duration:2,
+  ease:'power4.out'
+},2.5)
+
+/* Scene 3 — Identity */
+.to(q('.ic'),cam(1.12,-3),3.7)
+
+.to(q('.iname'),inn,4.1)
+
 .to(q('.iname em'),{
   text:"Hi, I'm",
-  duration:.65,
-  ease:"none"
-},2.15)
+  duration:.9,
+  ease:'none'
+},4.8)
+
 .to(q('.iname b'),{
   text:I.name,
-  duration:1.25,
-  ease:"none"
-},2.85)
-.to(q('.iname small'),{
-  text:"Student & Self-taught Developer",
-  duration:1.15,
-  ease:"none"
-},4.15)
-  .to(q('.ic'),cam(1.1,3),3.1).to(q('.istat'),inn,3.3)
-  .to(cnt,{v:total,duration:1,onUpdate:()=>q('.in').textContent=Math.round(cnt.v)},3.4)
-  .to(q('.ic'),cam(1.06,1),4.3).to(q('.ido'),inn,4.4)
-  .from(qa('.ido div'),{opacity:0,x:-30,duration:.4,stagger:.15},4.6)
-  .to(q('.ic'),cam(1,0),5.6)
-  .fromTo(q('.isweep'),{x:'-60vw'},{x:'160vw',duration:1.2,immediateRender:false},5.6)
-  .to({},{duration:.4},6.8);
+  duration:1.8,
+  ease:'none'
+},5.8)
 
- cue('hit',1);cue('whoosh',1.7);cue('whoosh',3.1);cue('whoosh',4.3);cue('whoosh',5.6);
- tl.eventCallback('onUpdate',()=>{last=tl.time()});
+.to(q('.iname small'),{
+  text:'Student & Self-taught Developer',
+  duration:1.7,
+  ease:'none'
+},7.8)
+
+/* Scene 4 — Statistics */
+.to(q('.ic'),cam(1.08,2),8.5)
+
+.to(q('.istat'),inn,8.8)
+
+.to(cnt,{
+  v:total,
+  duration:1.8,
+  ease:'power2.out',
+  onUpdate:()=>q('.in').textContent=Math.round(cnt.v)
+},9)
+
+/* Scene 5 — What I do */
+.to(q('.ido'),inn,10.5)
+
+.from(qa('.ido div'),{
+  opacity:0,
+  x:-20,
+  stagger:.25,
+  duration:.7,
+  ease:'power2.out'
+},11)
+
+/* Scene 6 — Final composition */
+.to(q('.ic'),cam(1,0),12.5)
+
+.fromTo(q('.isweep'),
+  {x:'-60vw'},
+  {
+    x:'160vw',
+    duration:1.5,
+    ease:'power2.inOut'
+  },
+  12.5
+)
+
+/* Final hold */
+.to({},{
+  duration:1
+},14);
+
+/* Sound cues */
+cue('hit',2.5);
+cue('whoosh',3.7);
+cue('whoosh',8.5);
+cue('whoosh',10.5);
+cue('whoosh',12.5);
+
+tl.eventCallback('onUpdate',()=>{
+  last=tl.time();
+});
+
 
  /* seamless ending: portrait flies into the hero */
  const fit=el=>{const r=el.getBoundingClientRect(),s=Math.min(r.width/el.naturalWidth,r.height/el.naturalHeight),w=el.naturalWidth*s,h=el.naturalHeight*s;return{left:r.left+(r.width-w)/2,top:r.bottom-h,width:w,height:h}};

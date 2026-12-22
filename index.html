@@ -220,6 +220,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 #intro .ic{visibility:hidden}#intro.go .ic{visibility:visible}
 .pbar{height:2px;background:var(--line)}.pbar i{display:block;height:100%;width:0;background:var(--accent)}
 @media(max-width:900px){.sk>div,.cg>form,.cg>.so,.hl,.sv>.rv,.wr,.wi,.sr{backdrop-filter:none;-webkit-backdrop-filter:none}}
+.igate{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.igate p{font:400 clamp(26px,4vw,52px)/1.15 Anton,sans-serif;text-transform:uppercase;margin-bottom:12px}
+.igate .btn{color:#fff;border-color:#fff8}.igate .btn.f{background:#fff;color:var(--bg)}
 </style></head><body>
 <div id="intro" hidden></div><div id="pb"></div><div class="cd"></div><div class="cr"><span></span></div><div class="pv" id="pv"><img id="pvi" alt=""></div><div id="ts" role="status"></div>
 <div id="app"></div><div id="ov" hidden role="dialog" aria-modal="true"></div>
@@ -239,7 +242,7 @@ const C={
  identity:{name:"ABRAR HASAN",monogram:"AHS",roles:["Web Designer","Software Builder","Poster Designer","Writer"],tagline:"For the FUTURE",location:"Your City, Country",timezone:"UTC",email:"mdabrarhasan123@gmail.com",socials:[{label:"GitHub",url:"https://github.com/mdabrarhasan123-ship-it"},{label:"Facebook",url:"https://www.facebook.com/abrar.sanim0"},{label:"LinkedIn",url:"#"}],availability:"Available for projects",cv:""},
  seo:{title:"",description:"Portfolio: web, software, posters and writing.",ogImage:"assets/og.jpg"},
 defaults:{theme:"red",language:"en"},
- hero:{word:"ABRAR",portrait:"abrarsanim.png",intro:"For the FUTURE",descriptor:"Short descriptor here."},
+ hero:{word:"ABRAR",portrait:"abrarsanim.webp",intro:"For the FUTURE",descriptor:"Short descriptor here."},
 about:{
   manifesto:{
     en:"I am interested in the space where technology meets ideas. I explore, design and build digital experiences — turning concepts into functional products through code, structured thinking and creative problem-solving.",
@@ -255,7 +258,7 @@ about:{
       bn:"কোডিংয়ের বাইরেও ভিজ্যুয়াল কমিউনিকেশন, লেখালেখি এবং শিক্ষার্থীদের উদ্যোগে কাজ করি। ঢাকা কলেজ ফটোগ্রাফি ক্লাব ও ঢাকা কলেজ বিজনেস ক্লাবের সঙ্গে সম্পৃক্ততার মাধ্যমে ডিজিটাল প্ল্যাটফর্ম, সৃজনশীল প্রকল্প, কনটেন্ট নির্মাণ এবং দলীয় সমন্বয়ের কাজে যুক্ত হওয়ার সুযোগ হয়েছে। প্রতিটি প্রকল্পকে আমি শেখার একটি প্রক্রিয়া হিসেবে দেখি—সমস্যাটি বোঝা, সম্ভাব্য সমাধান অনুসন্ধান এবং বাস্তবায়নের মাধ্যমে ক্রমাগত উন্নতি করা।"
     }
   ],
-  photo:"posterabrar.png"
+  photo:"posterabrar.webp"
 },
  stats:[],
  skills:{
@@ -778,11 +781,33 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  let audio=null,muted=false,done=false,started=false,target=0,idle,tl;
  const cnt={v:0};
 
- const sfx=type=>{if(!audio||muted||done)return;const n=audio.currentTime,g=audio.createGain();g.connect(audio.destination);
-  if(type==='hit'){const o=audio.createOscillator();o.frequency.setValueAtTime(130,n);o.frequency.exponentialRampToValueAtTime(35,n+.6);g.gain.setValueAtTime(.5,n);g.gain.exponentialRampToValueAtTime(.001,n+.7);o.connect(g);o.start(n);o.stop(n+.7);return}
-  const b=audio.createBuffer(1,audio.sampleRate*.7,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  const s=audio.createBufferSource(),f=audio.createBiquadFilter();s.buffer=b;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(250,n);f.frequency.exponentialRampToValueAtTime(2800,n+.6);
-  g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(.22,n+.3);g.gain.exponentialRampToValueAtTime(.001,n+.7);s.connect(f).connect(g);s.start(n)};
+ let master=null,noise=null;
+ /* all sounds are generated in the browser, no audio files */
+ const live=()=>audio&&!done&&tl&&!tl.paused();
+ const env=(peak,at,len)=>{const g=audio.createGain(),n=audio.currentTime;g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(peak,n+at);g.gain.exponentialRampToValueAtTime(.001,n+len);g.connect(master);return g};
+ const tone=(f,to,len,vol,type='sine')=>{if(!live())return;const o=audio.createOscillator(),n=audio.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);o.connect(env(vol,.008,len));o.start(n);o.stop(n+len)};
+ const air=(from,to,len,vol,peak=.5)=>{if(!live())return;const src=audio.createBufferSource(),f=audio.createBiquadFilter(),n=audio.currentTime;src.buffer=noise;f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(from,n);f.frequency.exponentialRampToValueAtTime(to,n+len);src.connect(f).connect(env(vol,len*peak,len));src.start(n);src.stop(n+len)};
+ const boom=()=>{tone(120,32,.8,.7);air(900,120,.5,.25,.03)};
+ const pop=()=>tone(520,260,.16,.25,'triangle');
+ const tick=()=>tone(1800,1200,.04,.08,'square');
+ const chime=()=>[880,1320,1760].forEach(f=>tone(f,f,.9,.09));
+
+ /* [timeline second, sound] : same seconds as the animation above */
+ function addSounds(){
+  const at=(t,fn)=>tl.call(fn,null,t),T=d=>d/tl.timeScale();
+  [...'PORTFOLIO'].forEach((c,i)=>at(.02+i*.13,()=>tone(220*2**(i/12),180*2**(i/12),.18,.22,'triangle')));
+  at(.5,()=>air(200,1400,T(.8),.2));
+  at(1.25,boom);
+  at(1.4,()=>air(2500,5000,.3,.08));
+  [[1.9,1.2],[4.6,1],[7,.9],[8.9,1.3]].forEach(([t,d])=>at(t,()=>air(250,2400,T(d),.24)));
+  [2.2,2.45].forEach(t=>at(t,()=>tone(160,60,.25,.45)));
+  at(2.8,pop);at(2.95,()=>air(1200,3500,.35,.1));
+  [0,1,2,3].forEach(i=>at(3.2+i*.22,tick));
+  at(4.9,pop);at(6.7,chime);
+  at(7.2,pop);[0,1,2,3].forEach(i=>at(7.6+i*.35,()=>tone(440+i*110,440+i*110,.14,.18,'triangle')));
+  at(11.2,()=>air(150,5000,T(.9),.45,.9));
+  at(12.05,()=>{boom();chime()});
+ }
 
  /* PORTFOLIO লেখাটা স্ক্রিনের মাপে বসানো */
  function fitTitle(){
@@ -814,7 +839,7 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
    /* 3: বাম দিকে pan, সংখ্যা */
    .to(q('.ic'),cam(1.45,.08,.4,1),4.6)
    .from(q('.istat'),up,4.9)
-   .fromTo(cnt,{v:0},{v:total,duration:1.5,ease:'power1.out',onUpdate:()=>{q('.in').textContent=Math.round(cnt.v)}},5.2)
+   .fromTo(cnt,{v:0},{v:total,duration:1.5,ease:'power1.out',onUpdate:()=>{const v=String(Math.round(cnt.v));if(q('.in').textContent!==v){q('.in').textContent=v;tick()}}},5.2)
    /* 4: নিচে নেমে What I do */
    .to(q('.ic'),cam(1.35,.08,.85,.9),7)
    .from(q('.ido'),up,7.2)
@@ -828,8 +853,7 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
    tl.to(q('.iname'),{autoAlpha:0,duration:.4},4.5).to(q('.istat'),{autoAlpha:0,duration:.4},6.9)
      .to(q('.ido'),{autoAlpha:0,duration:.4},9.2).to(q('.iname'),{autoAlpha:1,duration:.5},9.6);
   }
-  [['hit',.5],['whoosh',1.9],['whoosh',4.6],['whoosh',7],['whoosh',8.9]].forEach(([k,at])=>tl.call(sfx,[k],at));
-  tl.timeScale(1.2);
+  tl.timeScale(1.2);addSounds();
   addEventListener('resize',fitTitle,{signal:ac.signal});
   box.classList.add('go');started=true;tl.play();
  }
@@ -837,13 +861,18 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  function finish(){
   if(done)return;done=true;tl&&tl.pause();clearTimeout(idle);ac.abort();
   document.body.style.overflow='';document.body.classList.add('ready');box.style.pointerEvents='none';
-  gsap.to(box,{opacity:0,duration:.6,onComplete:()=>{box.remove();if(audio)audio.close();hashOpen()}});
+  gsap.to(box,{opacity:0,duration:.6,onComplete:()=>{box.remove();if(audio)setTimeout(()=>audio.close(),900);hashOpen()}});
  }
- function unlockSound(){if(audio||done)return;try{audio=new(window.AudioContext||window.webkitAudioContext)();audio.resume();q('[data-i=mute]').hidden=false}catch(e){}}
- box.addEventListener('pointerdown',unlockSound,{once:true,signal:ac.signal});
- addEventListener('keydown',unlockSound,{once:true,capture:true,signal:ac.signal});
- box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;
-  if(b.dataset.i==='skip')finish();else{muted=!muted;b.textContent=muted?'Sound off':'Sound on'}},opt);
+ function unlockSound(){
+  try{audio=new(window.AudioContext||window.webkitAudioContext)();audio.resume();
+   const comp=audio.createDynamicsCompressor();comp.connect(audio.destination);master=audio.createGain();master.connect(comp);
+   noise=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+   q('[data-i=mute]').hidden=false}catch(e){audio=null}
+ }
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const k=b.dataset.i;
+  if(k==='skip'){if(master)master.gain.value=0;finish()}
+  else if(k==='mute'){muted=!muted;master.gain.value=muted?0:1;b.textContent=muted?'Sound off':'Sound on'}
+  else{if(k==='yes')unlockSound();q('.igate').remove();ready.then(()=>{if(!done)build()})}},opt);
 
  const scrub=d=>{if(!started||done)return;if(!tl.paused()){target=tl.time();tl.pause()}
   target=Math.min(tl.duration(),Math.max(0,target+d));
@@ -859,6 +888,8 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
 
  /* font load হওয়ার পর শুরু */
  const pre=new Image();pre.src=C.hero.portrait;
- Promise.race([Promise.all([document.fonts.load('100px Anton'),document.fonts.load("50px 'Mrs Saint Delafield'"),pre.decode()]).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]).then(()=>{if(!done)build()});
+ const ready=Promise.race([Promise.all([document.fonts.load('100px Anton'),document.fonts.load("50px 'Mrs Saint Delafield'"),pre.decode()]).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
+ box.insertAdjacentHTML('beforeend',`<div class="igate"><p>Turn on sound<br>for better experience</p><button class="btn f" data-i="yes" type="button">Turn on sound</button><button class="btn" data-i="no" type="button">Continue without sound</button></div>`);
+ q('[data-i=yes]').focus();
 })();
 </script></body></html>

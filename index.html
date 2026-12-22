@@ -1179,21 +1179,39 @@ tl.from(q('.isub'),{
 },2.5)
 
 
-/* Scene 3 — Identity reveal */
+/* Scene 3 — Identity */
 .to(q('.ic'), {
   scale: 1.08,
-  xPercent: 0,
-  duration: 2,
-  ease: 'power3.inOut'
+  duration: 1.5,
+  ease: 'power2.inOut'
 }, 3.7)
 
 .to(q('.iname'), inn, 4.1)
 
 .to(q('.iname em'), {
   text: "Hi, I'm",
-  duration: 1,
+  duration: .5,
   ease: 'none'
-}, 4.8)
+}, 4.6)
+
+/* Focus on name */
+.to(q('.ic'), {
+  scale: 1.28,
+  duration: 1.8,
+  ease: 'power2.inOut'
+}, 5.1)
+
+.to(q('.iname b'), {
+  text: I.name,
+  duration: 1.1,
+  ease: 'none'
+}, 5.3)
+
+.to(q('.iname small'), {
+  text: 'Student & Self-taught Developer',
+  duration: .9,
+  ease: 'none'
+}, 6.7)
 
 /* Camera focuses on the name */
 .to(q('.ic'), {

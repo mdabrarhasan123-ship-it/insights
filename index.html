@@ -142,37 +142,326 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .hero{display:flex;flex-direction:column;justify-content:flex-end;padding-top:80px}.giant{top:90px}.pw{position:relative;left:0;margin:30vh auto 0;height:50vh;width:min(86vw,420px)}.hl,.hr,.sig{position:relative;left:auto;right:auto;bottom:auto;max-width:none;text-align:left;margin:20px clamp(20px,5vw,72px) 0}
                        }
   @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.lm>span,.giant i,.pt{opacity:1;transform:none;filter:none}}
+
 /* ===== cinematic intro ===== */
-#intro{position:fixed;inset:0;z-index:150;overflow:hidden;color:#fff;touch-action:none}
+
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:150;
+  overflow:hidden;
+  color:#fff;
+  touch-action:none;
+}
+
 #intro[hidden]{display:none}
-.ibg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,var(--surface),var(--bg) 75%)}
-.iglow{position:absolute;left:50%;top:55%;width:80vmax;height:80vmax;margin:-40vmax;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);animation:ipulse 3s ease-in-out infinite alternate}
-.ic,.il{position:absolute;inset:0}.ic{transform-origin:50% 55%}.il{pointer-events:none}
-.isub{position:absolute;top:6vh;left:0;right:0;text-align:center;font:400 clamp(14px,2.4vw,38px)/1.2 Inter,sans-serif;text-transform:uppercase}
-.iw{position:absolute;left:0;right:0;top:24vh;display:flex;justify-content:center;font:400 20vw/1 Anton,Impact,sans-serif;transform:scaleY(1.5);transform-origin:top}
-.iw i{font-style:normal;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 60%,#fff);background:linear-gradient(color-mix(in srgb,var(--accent) 45%,#fff),color-mix(in srgb,var(--accent) 55%,var(--bg))) 0% 250%/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
-.ipw{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center}
-.ip{height:80vh;max-width:90vw;object-fit:contain;object-position:bottom;filter:drop-shadow(-4px 0 10px #2ff3ffaa) drop-shadow(6px 0 18px var(--accent))}
+
+.ibg{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% 45%,var(--surface),var(--bg) 75%);
+}
+
+.iglow{
+  position:absolute;
+  left:50%;
+  top:55%;
+  width:80vmax;
+  height:80vmax;
+  margin:-40vmax;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--glow),transparent 65%);
+  animation:ipulse 3s ease-in-out infinite alternate;
+}
+
+.ic,.il{position:absolute;inset:0}
+.ic{transform-origin:50% 55%}
+.il{pointer-events:none}
+
+/* Top subtitle */
+.isub{
+  position:absolute;
+  top:5vh;
+  left:0;
+  right:0;
+  text-align:center;
+  font:400 clamp(15px,2vw,30px)/1.2 Inter,sans-serif;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+/* Main oversized typography */
+.iw{
+  position:absolute;
+  left:0;
+  right:0;
+  top:17vh;
+  display:flex;
+  justify-content:center;
+  font:400 25vw/1 Anton,Impact,sans-serif;
+  transform:scaleY(1.65);
+  transform-origin:top center;
+  white-space:nowrap;
+}
+
+.iw i{
+  font-style:normal;
+  color:transparent;
+  -webkit-text-stroke:1.5px color-mix(in srgb,var(--accent) 65%,#fff);
+  background:linear-gradient(
+    color-mix(in srgb,var(--accent) 45%,#fff),
+    color-mix(in srgb,var(--accent) 55%,var(--bg))
+  ) 0% 250%/100% 100% no-repeat;
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+
+/* Portrait */
+.ipw{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  display:flex;
+  justify-content:center;
+}
+
+.ip{
+  height:86vh;
+  max-width:90vw;
+  object-fit:contain;
+  object-position:bottom;
+  filter:
+    drop-shadow(-4px 0 10px #2ff3ffaa)
+    drop-shadow(6px 0 18px var(--accent));
+}
+
+/* Floating information blocks */
 .ib{position:absolute}
-.iname{left:62%;top:30vh;width:30vw}.iname em{display:block;font:400 clamp(30px,3.4vw,56px)/1 'Mrs Saint Delafield',cursive}.iname b{display:block;font:400 clamp(26px,3.4vw,58px)/1.1 Anton,sans-serif}.iname small{display:block;font:italic 400 clamp(14px,1.5vw,24px) Inter,sans-serif;margin-bottom:12px}
-.iglass{background:#ffffff26;border:1px solid #ffffff40;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 20px}.iname p{font-size:clamp(13px,1.2vw,19px)}
-.istat{left:7%;top:34vh;width:28vw}.istat b{display:block;font:400 clamp(48px,6vw,100px)/1 Anton,sans-serif}.istat>span{font-size:clamp(13px,1.3vw,21px)}
-.ido{left:7%;top:62vh;width:28vw;text-align:center}.ido h4{display:inline-block;background:#fff;color:var(--bg);padding:2px 14px;margin-bottom:10px;font-size:clamp(13px,1.2vw,18px)}.ido div{background:#ffffff30;margin-top:7px;padding:5px;font-size:clamp(12px,1.1vw,17px)}
-.isweep{position:absolute;top:-20%;bottom:-20%;left:0;width:30vw;background:linear-gradient(90deg,transparent,#ffffff30,transparent);transform:translateX(-60vw) rotate(18deg);pointer-events:none;mix-blend-mode:screen}
-.igate{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg)}.igate b{font:400 64px/1 Anton,sans-serif}
-.ibar{position:absolute;right:16px;bottom:16px;z-index:5;display:flex;gap:8px}.ibar .btn{color:#fff;border-color:#fff8;padding:10px 16px}
-.ihint{position:absolute;left:16px;bottom:26px;z-index:3;opacity:.6}
-.ifly{position:fixed;z-index:151;pointer-events:none;max-width:none}
-@keyframes ipulse{from{opacity:.5;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
+
+/* Name and identity */
+.iname{
+  left:59%;
+  top:29vh;
+  width:37vw;
+}
+
+.iname em{
+  display:block;
+  font:400 clamp(38px,5vw,76px)/1 'Mrs Saint Delafield',cursive;
+}
+
+.iname b{
+  display:block;
+  font:400 clamp(48px,7vw,112px)/.95 Anton,sans-serif;
+  letter-spacing:.015em;
+  text-transform:uppercase;
+}
+
+.iname small{
+  display:block;
+  font:italic 400 clamp(15px,1.6vw,25px) Inter,sans-serif;
+  margin:14px 0;
+  letter-spacing:.04em;
+}
+
+.iglass{
+  background:#ffffff20;
+  border:1px solid #ffffff40;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:20px 24px;
+}
+
+.iname p{
+  font-size:clamp(13px,1.2vw,19px);
+  line-height:1.7;
+}
+
+/* Statistics */
+.istat{
+  left:6%;
+  top:34vh;
+  width:27vw;
+}
+
+.istat b{
+  display:block;
+  font:400 clamp(58px,8vw,125px)/1 Anton,sans-serif;
+}
+
+.istat>span{
+  font-size:clamp(13px,1.3vw,21px);
+}
+
+/* Intro details */
+.ido{
+  left:6%;
+  top:64vh;
+  width:27vw;
+  text-align:center;
+}
+
+.ido h4{
+  display:inline-block;
+  background:#fff;
+  color:var(--bg);
+  padding:4px 16px;
+  margin-bottom:10px;
+  font-size:clamp(13px,1.2vw,18px);
+}
+
+.ido div{
+  background:#ffffff30;
+  margin-top:7px;
+  padding:7px;
+  font-size:clamp(12px,1.1vw,17px);
+}
+
+/* Light sweep */
+.isweep{
+  position:absolute;
+  top:-20%;
+  bottom:-20%;
+  left:0;
+  width:30vw;
+  background:linear-gradient(90deg,transparent,#ffffff30,transparent);
+  transform:translateX(-60vw) rotate(18deg);
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+
+/* Skip button area */
+.ibar{
+  position:absolute;
+  right:20px;
+  bottom:20px;
+  z-index:5;
+  display:flex;
+  gap:8px;
+}
+
+.ibar .btn{
+  color:#fff;
+  border-color:#fff8;
+  padding:10px 16px;
+}
+
+.ihint{
+  position:absolute;
+  left:20px;
+  bottom:26px;
+  z-index:3;
+  opacity:.6;
+}
+
+.ifly{
+  position:fixed;
+  z-index:151;
+  pointer-events:none;
+  max-width:none;
+}
+
+@keyframes ipulse{
+  from{opacity:.5;transform:scale(.85)}
+  to{opacity:1;transform:scale(1.1)}
+}
+
+/* Tablet and mobile */
 @media(max-width:900px){
-.isub{top:5vh}.iw{top:12vh;transform:scaleY(2)}.ip{height:62vh}
-.iname,.istat,.ido{left:6%;width:88%}.iname{top:auto;bottom:11vh}.iname p{padding:12px}
-.istat{top:auto;bottom:33vh;width:60%;padding:8px 16px}.istat b{font-size:40px}
-.ido{top:auto;bottom:9vh;padding:8px 12px}.ido h4{margin-bottom:2px}.ido div{margin-top:4px;padding:2px}.ihint{display:none}}
+
+  .isub{
+    top:5vh;
+    font-size:13px;
+  }
+
+  .iw{
+    top:14vh;
+    font-size:27vw;
+    transform:scaleY(1.8);
+  }
+
+  .ip{
+    height:65vh;
+    max-width:100vw;
+  }
+
+  .iname,.istat,.ido{
+    left:6%;
+    width:88%;
+  }
+
+  .iname{
+    top:auto;
+    bottom:10vh;
+  }
+
+  .iname em{
+    font-size:38px;
+  }
+
+  .iname b{
+    font-size:clamp(42px,11vw,72px);
+  }
+
+  .iname small{
+    font-size:14px;
+    margin:7px 0;
+  }
+
+  .iname p{
+    padding:8px;
+  }
+
+  .istat{
+    top:auto;
+    bottom:34vh;
+    width:55%;
+    padding:8px 14px;
+  }
+
+  .istat b{
+    font-size:42px;
+  }
+
+  .ido{
+    top:auto;
+    bottom:8vh;
+    padding:8px 12px;
+  }
+
+  .ido h4{margin-bottom:2px}
+  .ido div{margin-top:4px;padding:3px}
+  .ihint{display:none}
+}
+
+@media(max-width:480px){
+
+  .iw{
+    top:17vh;
+    font-size:29vw;
+  }
+
+  .ip{height:58vh}
+
+  .iname{
+    bottom:8vh;
+  }
+
+  .iname b{
+    font-size:40px;
+  }
+
+  .iglass{
+    padding:12px 14px;
+  }
+}
+
 </style></head><body>
 <div id="intro" hidden></div><div id="pb"></div><div class="cd"></div><div class="cr"><span></span></div><div class="pv" id="pv"><img id="pvi" alt=""></div><div id="ts" role="status"></div>
 <div id="app"></div><div id="ov" hidden role="dialog" aria-modal="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
   <script>
 /* ===== FILE MAP =====
  SECTIONS (rendered in order, empty arrays hide section + nav link): hero, marquee, about(+stats,skills), services, web, software, posters, writing, journey, contact, footer
@@ -707,16 +996,22 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  if(!window.gsap||RM||(!replay&&seen)){box.remove();boot();return}
  try{sessionStorage.setItem('intro','1')}catch(e){}
  render();scrollTo(0,0);
+if(window.TextPlugin) gsap.registerPlugin(window.TextPlugin);
  const total=C.web.length+C.software.length+C.posters.length,small=matchMedia('(max-width:900px)').matches;
  const layer=(d,h)=>`<div class="il" data-d="${d}">${h}</div>`;
  box.innerHTML=`<div class="ibg"><div class="iglow"></div></div><div class="ic">
   ${layer(8,`<div class="isub">Web Developer &amp; Designer</div><div class="iw">${[...'PORTFOLIO'].map(c=>`<i>${c}</i>`).join('')}</div>`)}
   ${layer(20,`<div class="ipw"><img class="ip" src="${C.hero.portrait}" alt="" onerror="this.remove()"></div>`)}
-  ${layer(36,`<div class="ib iname"><em>Hi, I'm</em><b>${I.name}</b><small>Student &amp; Self-taught Developer</small><p class="iglass">I build <strong>websites and software</strong>, design posters and write. Studying Business Studies at Dhaka College.</p></div>
+  ${layer(36,`<div class="ib iname">
+  <em></em>
+  <b></b>
+  <small></small>
+  <p class="iglass">I build <strong>websites and software</strong>, design posters and write. Studying Business Studies at Dhaka College.</p>
+</div>
   <div class="ib istat iglass"><b class="in">0</b><span>Projects &amp; designs<br>${C.web.length} websites · ${C.software.length} apps · ${C.posters.length} posters</span></div>
   <div class="ib ido iglass"><h4>WHAT I DO</h4>${C.services.map(s=>`<div>${t(s.title)}</div>`).join('')}</div>`)}
  </div><div class="isweep"></div><span class="ihint mono">Scroll to control</span>
- <div class="igate"><b>${MONO}</b><button class="btn f" data-i="on" type="button">Enter with sound</button><button class="btn" data-i="off" type="button">Enter silently</button></div>
+
  <div class="ibar"><button class="btn" data-i="mute" type="button" hidden>Sound on</button><button class="btn" data-i="skip" type="button">Skip</button></div>`;
  box.hidden=false;document.body.style.overflow='hidden';
  const q=s=>box.querySelector(s),qa=s=>[...box.querySelectorAll(s)],ac=new AbortController(),opt={signal:ac.signal,passive:false};
@@ -740,7 +1035,23 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
   .to(qa('.iw i'),{backgroundPosition:'0% 0%',duration:.6,stagger:.07},.3)
   .from(q('.ipw'),{yPercent:105,duration:1.1,ease:'power4.out'},.7)
   .fromTo(q('.isweep'),{x:'-60vw'},{x:'160vw',duration:1.4,ease:'power2.inOut'},1)
-  .to(q('.ic'),cam(1.12,-5),1.7).to(q('.iname'),inn,1.9)
+.to(q('.ic'),cam(1.18,-5),1.7)
+.to(q('.iname'),inn,1.9)
+.to(q('.iname em'),{
+  text:"Hi, I'm",
+  duration:.65,
+  ease:"none"
+},2.15)
+.to(q('.iname b'),{
+  text:I.name,
+  duration:1.25,
+  ease:"none"
+},2.85)
+.to(q('.iname small'),{
+  text:"Student & Self-taught Developer",
+  duration:1.15,
+  ease:"none"
+},4.15)
   .to(q('.ic'),cam(1.1,3),3.1).to(q('.istat'),inn,3.3)
   .to(cnt,{v:total,duration:1,onUpdate:()=>q('.in').textContent=Math.round(cnt.v)},3.4)
   .to(q('.ic'),cam(1.06,1),4.3).to(q('.ido'),inn,4.4)
@@ -748,7 +1059,7 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
   .to(q('.ic'),cam(1,0),5.6)
   .fromTo(q('.isweep'),{x:'-60vw'},{x:'160vw',duration:1.2,immediateRender:false},5.6)
   .to({},{duration:.4},6.8);
- if(small)tl.to(q('.iname'),{opacity:0,duration:.4},3);
+
  cue('hit',1);cue('whoosh',1.7);cue('whoosh',3.1);cue('whoosh',4.3);cue('whoosh',5.6);
  tl.eventCallback('onUpdate',()=>{last=tl.time()});
 
@@ -769,13 +1080,50 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
   box.style.pointerEvents='none';
  }
 
- /* controls */
- box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const k=b.dataset.i;
-  if(k==='skip')return finish();
-  if(k==='mute'){muted=!muted;b.textContent=muted?'Sound off':'Sound on';return}
-  if(k==='on'){try{audio=new(window.AudioContext||window.webkitAudioContext)();audio.resume();q('[data-i=mute]').hidden=false}catch(x){}}
-  const D=window.DeviceOrientationEvent;if(D&&D.requestPermission)D.requestPermission().catch(()=>{});
-  q('.igate').remove();started=true;tl.play()},opt);
+/* ===== direct start + sound controls ===== */
+
+function unlockSound(){
+  if(audio || done) return;
+
+  try{
+    audio=new(window.AudioContext||window.webkitAudioContext)();
+    audio.resume();
+    q('[data-i=mute]').hidden=false;
+    sfx('whoosh');
+  }catch(e){}
+}
+
+box.addEventListener('pointerdown',unlockSound,{
+  once:true,
+  signal:ac.signal
+});
+
+window.addEventListener('keydown',unlockSound,{
+  once:true,
+  capture:true,
+  signal:ac.signal
+});
+
+box.addEventListener('click',e=>{
+  const b=e.target.closest('[data-i]');
+  if(!b)return;
+
+  const k=b.dataset.i;
+
+  if(k==='skip'){
+    finish();
+    return;
+  }
+
+  if(k==='mute'){
+    muted=!muted;
+    b.textContent=muted?'Sound off':'Sound on';
+  }
+},opt);
+
+/* Direct cinematic start */
+started=true;
+tl.play();
  const scrub=d=>{if(!started||done)return;if(!tl.paused()){target=tl.time();tl.pause()}
   target=Math.min(tl.duration(),Math.max(0,target+d));
   gsap.to(tl,{time:target,duration:.35,ease:'power2.out',overwrite:true,onComplete:()=>{if(target>=tl.duration())finish()}});

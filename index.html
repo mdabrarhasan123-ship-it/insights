@@ -142,8 +142,33 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .hero{display:flex;flex-direction:column;justify-content:flex-end;padding-top:80px}.giant{top:90px}.pw{position:relative;left:0;margin:30vh auto 0;height:50vh;width:min(86vw,420px)}.hl,.hr,.sig{position:relative;left:auto;right:auto;bottom:auto;max-width:none;text-align:left;margin:20px clamp(20px,5vw,72px) 0}
                        }
   @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv,.lm>span,.giant i,.pt{opacity:1;transform:none;filter:none}}
+/* ===== cinematic intro ===== */
+#intro{position:fixed;inset:0;z-index:150;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--surface),var(--bg) 75%);color:#fff;transition:opacity .6s}
+#intro[hidden]{display:none}#intro.out{opacity:0;pointer-events:none}
+.ic{position:absolute;inset:0;transform-origin:50% 55%;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.s3 .ic{transform:scale(1.12) translateX(-5%)}.s4 .ic{transform:scale(1.1) translateX(3%)}.s5 .ic{transform:scale(1.06) translateX(1%)}.s6 .ic{transform:none}
+.isub{position:absolute;top:6vh;left:0;right:0;text-align:center;font:400 clamp(14px,2.4vw,38px)/1.2 Inter,sans-serif;text-transform:uppercase;opacity:0;animation:ifade .8s .5s forwards}
+.iw{position:absolute;left:0;right:0;top:24vh;display:flex;justify-content:center;font:400 20vw/1 Anton,Impact,sans-serif;transform:scaleY(1.5);transform-origin:top}
+.iw i{font-style:normal;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 60%,#fff);background:linear-gradient(color-mix(in srgb,var(--accent) 45%,#fff),color-mix(in srgb,var(--accent) 55%,var(--bg))) 0 250%/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;opacity:0;animation:irise .8s cubic-bezier(.2,.8,.2,1) forwards,ifill .8s forwards;animation-delay:calc(var(--i)*90ms),calc(var(--i)*90ms + .35s)}
+.ip{position:absolute;left:50%;bottom:0;height:80vh;max-width:90vw;object-fit:contain;object-position:bottom;transform:translate(-50%,105%);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}.s2 .ip{transform:translate(-50%,0)}
+.ib{position:absolute;opacity:0;filter:blur(14px);transform:translateY(30px);transition:opacity .8s,filter .8s,transform .8s}
+.iname{left:62%;top:30vh;width:30vw}.iname em{display:block;font:400 clamp(30px,3.4vw,56px)/1 'Mrs Saint Delafield',cursive}.iname b{display:block;font:400 clamp(26px,3.4vw,58px)/1.1 Anton,sans-serif}.iname small{display:block;font:italic 400 clamp(14px,1.5vw,24px) Inter,sans-serif;margin-bottom:12px}
+.iglass{background:#ffffff26;border:1px solid #ffffff40;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 20px}.iname p{font-size:clamp(13px,1.2vw,19px)}
+.istat{left:7%;top:34vh;width:28vw}.istat b{display:block;font:400 clamp(48px,6vw,100px)/1 Anton,sans-serif}.istat span{font-size:clamp(13px,1.3vw,21px)}
+.ido{left:7%;top:62vh;width:28vw;text-align:center}.ido h4{display:inline-block;background:#fff;color:var(--bg);padding:2px 14px;margin-bottom:10px;font-size:clamp(13px,1.2vw,18px)}.ido div{background:#ffffff30;margin-top:7px;padding:5px;font-size:clamp(12px,1.1vw,17px);opacity:0;transform:translateX(-30px);transition:.6s}
+.s3 .iname,.s4 .iname,.s4 .istat,.s5 .iname,.s5 .istat,.s5 .ido{opacity:1;filter:none;transform:none}
+.s5 .ido div{opacity:1;transform:none;transition-delay:calc(var(--i)*.3s)}
+.iwipe{position:absolute;left:50%;top:100%;width:300vmax;height:300vmax;margin:-150vmax;border-radius:50%;background:var(--accent);box-shadow:0 0 40px 14px #fff;transform:scale(0);transition:transform .9s cubic-bezier(.7,0,.3,1)}.s7 .iwipe{transform:scale(1)}
+.iskip{position:absolute;right:16px;bottom:16px;z-index:5;color:#fff;border-color:#fff8}
+@keyframes irise{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}@keyframes ifill{to{background-position:0 0}}@keyframes ifade{to{opacity:1}}
+@media(max-width:900px){
+.s3 .ic,.s4 .ic,.s5 .ic{transform:scale(1.05)}
+.isub{top:5vh}.iw{top:12vh;transform:scaleY(2)}.ip{height:62vh}
+.iname,.istat,.ido{left:6%;width:88%}.iname{top:auto;bottom:11vh}.iname p{padding:12px}
+.istat{top:auto;bottom:36vh;width:60%}.ido{top:auto;bottom:11vh}
+.s4 .iname,.s5 .iname{opacity:0}}
 </style></head><body>
-<div id="pl"><b></b><span>000</span></div><div id="pb"></div><div class="cd"></div><div class="cr"><span></span></div><div class="pv" id="pv"><img id="pvi" alt=""></div><div id="ts" role="status"></div>
+<div id="intro" hidden></div><div id="pb"></div><div class="cd"></div><div class="cr"><span></span></div><div class="pv" id="pv"><img id="pvi" alt=""></div><div id="ts" role="status"></div>
 <div id="app"></div><div id="ov" hidden role="dialog" aria-modal="true"></div>
 <script>
 /* ===== FILE MAP =====
@@ -673,8 +698,33 @@ document.addEventListener('pointerover',e=>{hov=!!(e.target.closest&&e.target.cl
 if(FP)document.body.classList.add('fc');
 const hashOpen=()=>{const m=location.hash.match(/^#(web|writing)\/(.+)$/);if(!m)return;const k=m[1],i=(C[k]||[]).findIndex(x=>x.slug===m[2]);if(i>-1)k==='web'?openWeb(i):openWr(i)};
 function boot(){render();document.body.classList.add('ready');hashOpen()}
-(function(){const pl=$('#pl');$('b',pl).textContent=MONO;let seen=0;try{seen=sessionStorage.getItem('pl')}catch(e){}
- if(seen||RM){pl.remove();boot();return}
- try{sessionStorage.setItem('pl','1')}catch(e){}
- render();const t0=performance.now(),c=$('span',pl);(function f(now){const k=Math.min(1,(now-t0)/1200);c.textContent=String(Math.round(k*100)).padStart(3,'0');if(k<1)requestAnimationFrame(f);else{pl.classList.add('out');document.body.classList.add('ready');setTimeout(()=>{pl.remove();hashOpen()},950)}})(t0)})();
+(function(){
+ const box=$('#intro'),replay=/[?&]intro\b/.test(location.search);
+ let seen=0;try{seen=sessionStorage.getItem('intro')}catch(e){}
+ if(!replay&&(seen||RM)){box.remove();boot();return}
+ try{sessionStorage.setItem('intro','1')}catch(e){}
+ render();
+ const total=C.web.length+C.software.length+C.posters.length;
+ box.innerHTML=`<div class="ic">
+  <div class="isub">Web Developer &amp; Designer</div>
+  <div class="iw">${[...'PORTFOLIO'].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</div>
+  <img class="ip" src="${C.hero.portrait}" alt="" onerror="this.remove()">
+  <div class="ib iname"><em>Hi, I'm</em><b>${I.name}</b><small>Student &amp; Self-taught Developer</small><p class="iglass">I build <strong>websites and software</strong>, design posters and write. Studying Business Studies at Dhaka College.</p></div>
+  <div class="ib istat iglass"><b><span id="in" style="font-size:inherit">0</span></b><span>Projects &amp; designs<br>${C.web.length} websites · ${C.software.length} apps · ${C.posters.length} posters</span></div>
+  <div class="ib ido iglass"><h4>WHAT I DO</h4>${C.services.map((s,i)=>`<div style="--i:${i}">${t(s.title)}</div>`).join('')}</div>
+ </div><div class="iwipe"></div><button class="btn iskip" type="button">Skip</button>`;
+ box.hidden=false;document.body.style.overflow='hidden';
+ const timers=[],at=(ms,f)=>timers.push(setTimeout(f,ms));
+ let done=false;
+ const end=()=>{if(done)return;done=true;timers.forEach(clearTimeout);document.body.style.overflow='';document.body.classList.add('ready');box.classList.add('out');setTimeout(()=>{box.remove();hashOpen()},600)};
+ const step=c=>box.classList.add(c),only=c=>{box.classList.remove('s3','s4','s5');step(c)};
+ at(900,()=>step('s2'));
+ at(2200,()=>only('s3'));
+ at(4600,()=>{only('s4');const el=$('#in'),t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/1200);el.textContent=Math.round(total*k);k<1&&requestAnimationFrame(f)})(t0)});
+ at(6400,()=>only('s5'));
+ at(8400,()=>step('s6'));
+ at(9800,()=>step('s7'));
+ at(10700,end);
+ $('.iskip',box).addEventListener('click',end);
+})();
 </script></body></html>

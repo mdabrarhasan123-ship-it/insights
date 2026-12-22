@@ -223,6 +223,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .igate{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
 .igate p{font:400 clamp(26px,4vw,52px)/1.15 Anton,sans-serif;text-transform:uppercase;margin-bottom:12px}
 .igate .btn{color:#fff;border-color:#fff8}.igate .btn.f{background:#fff;color:var(--bg)}
+.sndb{position:fixed;left:16px;bottom:16px;z-index:80;padding:9px 14px;background:var(--bg)}
 </style></head><body>
 <div id="intro" hidden></div><div id="pb"></div><div class="cd"></div><div class="cr"><span></span></div><div class="pv" id="pv"><img id="pvi" alt=""></div><div id="ts" role="status"></div>
 <div id="app"></div><div id="ov" hidden role="dialog" aria-modal="true"></div>
@@ -871,8 +872,8 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  }
  box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const k=b.dataset.i;
   if(k==='skip'){if(master)master.gain.value=0;finish()}
-  else if(k==='mute'){muted=!muted;master.gain.value=muted?0:1;b.textContent=muted?'Sound off':'Sound on'}
-  else{if(k==='yes')unlockSound();q('.igate').remove();ready.then(()=>{if(!done)build()})}},opt);
+  else if(k==='mute'){muted=!muted;master.gain.value=muted?0:1;ST.s('snd',muted?'0':'1');dispatchEvent(new Event('sndchange'));b.textContent=muted?'Sound off':'Sound on'}
+  else{ST.s('snd',k==='yes'?'1':'0');dispatchEvent(new Event('sndchange'));if(k==='yes')unlockSound();q('.igate').remove();ready.then(()=>{if(!done)build()})}},opt);
 
  const scrub=d=>{if(!started||done)return;if(!tl.paused()){target=tl.time();tl.pause()}
   target=Math.min(tl.duration(),Math.max(0,target+d));
@@ -891,5 +892,41 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  const ready=Promise.race([Promise.all([document.fonts.load('100px Anton'),document.fonts.load("50px 'Mrs Saint Delafield'"),pre.decode()]).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
  box.insertAdjacentHTML('beforeend',`<div class="igate"><p>Turn on sound<br>for better experience</p><button class="btn f" data-i="yes" type="button">Turn on sound</button><button class="btn" data-i="no" type="button">Continue without sound</button></div>`);
  q('[data-i=yes]').focus();
+})();
+</script><script>
+/* ===== site-wide sound effects ===== */
+(function(){
+ let on=ST.g('snd')==='1',ac=null,out=null,nz=null,lastHover=null,sec='home',secAt=0,typed=0;
+ const btn=document.createElement('button');btn.type='button';btn.className='btn sndb';document.body.appendChild(btn);
+ const label=()=>{btn.textContent=on?'Sound on':'Sound off';btn.setAttribute('aria-pressed',on)};label();
+ function unlock(){if(!on)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.6;out.connect(ac.destination);
+   nz=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+   if(ac.state!=='running')ac.resume()}catch(e){ac=null}}
+ const ready=()=>on&&ac&&ac.state==='running'&&!document.getElementById('intro')&&!document.hidden;
+ const env=(v,len,at)=>{const g=ac.createGain();g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(v,at+Math.min(.02,len/3));g.gain.exponentialRampToValueAtTime(.001,at+len);g.connect(out);return g};
+ const tone=(f,to,len,v,delay=0,type='sine')=>{if(!ready())return;const n=ac.currentTime+delay,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);o.connect(env(v,len,n));o.start(n);o.stop(n+len)};
+ const air=(a,b,len,v)=>{if(!ready())return;const n=ac.currentTime,src=ac.createBufferSource(),f=ac.createBiquadFilter();src.buffer=nz;f.type='bandpass';f.frequency.setValueAtTime(a,n);f.frequency.exponentialRampToValueAtTime(b,n+len);src.connect(f).connect(env(v,len,n));src.start(n);src.stop(n+len)};
+ const S={
+  hover:()=>tone(1500,1300,.05,.05),
+  click:()=>tone(600,300,.09,.25,0,'triangle'),
+  open:()=>air(300,2600,.4,.25),
+  close:()=>air(2200,300,.3,.2),
+  expand:()=>tone(320,640,.18,.2,0,'triangle'),
+  done:()=>[660,880,1320].forEach((f,i)=>tone(f,f,.3,.15,i*.07)),
+  section:()=>air(500,1100,.35,.07),
+  type:()=>tone(2200,1800,.025,.04,0,'square')
+ };
+ ['pointerdown','keydown'].forEach(k=>addEventListener(k,unlock,true));
+ addEventListener('sndchange',()=>{on=ST.g('snd')==='1';label();unlock()});
+ btn.addEventListener('click',()=>{on=!on;ST.s('snd',on?'1':'0');label();unlock();setTimeout(S.done,60)});
+ document.addEventListener('click',e=>{const el=e.target.closest('a,button,[data-a]');if(!el||el===btn||el.closest('#intro'))return;const a=el.dataset.a;
+  if(a==='th')S.done();else if(a==='sv'||a==='sw')S.expand();else if(a==='cp'||a==='cl')S.done();
+  else if(a==='x'||((a==='web'||a==='wr')&&!el.closest('#ov')))return;else if(a==='po'&&!el.closest('#ov'))return;else S.click()},true);
+ new MutationObserver(()=>ov.hidden?S.close():S.open()).observe(ov,{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('a,button,.wr,.wi,.po');if(el&&el!==lastHover)S.hover();lastHover=el});
+ addEventListener('scroll',()=>{let now='home';document.querySelectorAll('main>section').forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.5)now=x.id});
+  if(now!==sec&&Date.now()-secAt>400){sec=now;secAt=Date.now();S.section()}},{passive:true});
+ document.addEventListener('input',e=>{if(e.target.closest('#cf')&&Date.now()-typed>60){typed=Date.now();S.type()}});
+ document.addEventListener('submit',()=>S.done(),true);
 })();
 </script></body></html>

@@ -1142,7 +1142,11 @@ const tl=gsap.timeline({
   paused:true,
   onComplete:()=>finish()
 });
-
+const cue=(type,at)=>{
+  tl.call(()=>{
+    if(tl.time()>=last) sfx(type);
+  },null,at);
+};
 /* Scene 1 — Typography */
 tl.from(q('.isub'),{
   opacity:0,

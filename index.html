@@ -1178,69 +1178,92 @@ tl.from(q('.isub'),{
   ease:'power4.out'
 },2.5)
 
-/* Scene 3 — Identity */
-.to(q('.ic'),cam(1.12,-3),3.7)
 
-.to(q('.iname'),inn,4.1)
+/* Scene 3 — Identity reveal */
+.to(q('.ic'), {
+  scale: 1.08,
+  xPercent: 0,
+  duration: 2,
+  ease: 'power3.inOut'
+}, 3.7)
 
-.to(q('.iname em'),{
-  text:"Hi, I'm",
-  duration:.9,
-  ease:'none'
-},4.8)
+.to(q('.iname'), inn, 4.1)
 
-.to(q('.iname b'),{
-  text:I.name,
-  duration:1.8,
-  ease:'none'
-},5.8)
+.to(q('.iname em'), {
+  text: "Hi, I'm",
+  duration: 1,
+  ease: 'none'
+}, 4.8)
 
-.to(q('.iname small'),{
-  text:'Student & Self-taught Developer',
-  duration:1.7,
-  ease:'none'
-},7.8)
+/* Camera focuses on the name */
+.to(q('.ic'), {
+  scale: 1.32,
+  transformOrigin: '50% 50%',
+  duration: 3.5,
+  ease: 'power2.inOut'
+}, 5.5)
+
+.to(q('.iname b'), {
+  text: I.name,
+  duration: 2.2,
+  ease: 'none'
+}, 5.8)
+
+.to(q('.iname small'), {
+  text: 'Student & Self-taught Developer',
+  duration: 1.7,
+  ease: 'none'
+}, 8.1)
 
 /* Scene 4 — Statistics */
-.to(q('.ic'),cam(1.08,2),8.5)
+.to(q('.ic'), {
+  scale: 1.08,
+  xPercent: 0,
+  duration: 1.8,
+  ease: 'power3.inOut'
+}, 10)
 
-.to(q('.istat'),inn,8.8)
+.to(q('.istat'), inn, 10.3)
 
-.to(cnt,{
-  v:total,
-  duration:1.8,
-  ease:'power2.out',
-  onUpdate:()=>q('.in').textContent=Math.round(cnt.v)
-},9)
+.to(cnt, {
+  v: total,
+  duration: 2,
+  ease: 'power2.out',
+  onUpdate: () => q('.in').textContent = Math.round(cnt.v)
+}, 10.5)
 
 /* Scene 5 — What I do */
-.to(q('.ido'),inn,10.5)
+.to(q('.ido'), inn, 12.5)
 
-.from(qa('.ido div'),{
-  opacity:0,
-  x:-20,
-  stagger:.25,
-  duration:.7,
-  ease:'power2.out'
-},11)
+.from(qa('.ido div'), {
+  opacity: 0,
+  x: -20,
+  stagger: .3,
+  duration: .9,
+  ease: 'power2.out'
+}, 13)
 
 /* Scene 6 — Final composition */
-.to(q('.ic'),cam(1,0),12.5)
+.to(q('.ic'), {
+  scale: 1,
+  xPercent: 0,
+  duration: 2,
+  ease: 'power3.inOut'
+}, 15)
 
 .fromTo(q('.isweep'),
-  {x:'-60vw'},
+  { x: '-60vw' },
   {
-    x:'160vw',
-    duration:1.5,
-    ease:'power2.inOut'
+    x: '160vw',
+    duration: 1.8,
+    ease: 'power2.inOut'
   },
-  12.5
+  15
 )
 
 /* Final hold */
-.to({},{
-  duration:1
-},14);
+.to({}, { duration: 1.5 }, 17)
+
 
 /* Sound cues */
 cue('hit',2.5);

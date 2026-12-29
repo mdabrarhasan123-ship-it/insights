@@ -100,7 +100,74 @@ button.chip:hover,.chip.on{background:var(--ink);color:var(--bg)}
 .ab{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,80px);margin-top:60px}.ab p{color:var(--muted);max-width:60ch;margin-bottom:1em}.ab img{width:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s;border-radius:2px}.ab img:hover{filter:none}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:60px}.stats div{padding:24px 0}.stats b{display:block;font:400 clamp(44px,6vw,90px)/1 Anton}
 .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}.sk h4{margin-bottom:12px;color:var(--muted)}
-/* services */
+/* Interactive About */
+
+.about-sections {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.about-item {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+
+.about-item summary {
+  display: grid;
+  grid-template-columns: 150px 1fr 30px;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.about-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-item summary h3 {
+  font-size: clamp(24px, 3vw, 42px);
+}
+
+.about-plus {
+  font-size: 28px;
+  text-align: right;
+  color: var(--accent);
+  transition: transform .3s;
+}
+
+.about-item[open] .about-plus {
+  transform: rotate(45deg);
+}
+
+.about-content {
+  padding: 22px 45px 5px 165px;
+}
+
+.about-content p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.about-keywords {
+  margin-top: 15px;
+}
+
+@media(max-width:700px) {
+  .about-item summary {
+    grid-template-columns: 1fr 25px;
+  }
+
+  .about-item summary .mono {
+    grid-column: 1 / -1;
+  }
+
+  .about-content {
+    padding: 18px 0 5px;
+  }
+}
+  /* services */
 .sv{border-top:1px solid var(--line)}.sv>div{border-bottom:1px solid var(--line);position:relative}.sv>div::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);transition:width .6s}.sv>div:hover::after,.sv>div.o::after{width:100%}
 .sv button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:28px 0;text-align:left}.sv h3{font-size:clamp(40px,8vw,120px);transition:transform .5s}.sv button:hover h3{transform:translateX(2vw)}
 .sd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s}.o .sd{grid-template-rows:1fr}.sd>div{overflow:hidden}.sd p{max-width:60ch;color:var(--muted);margin-bottom:16px}.sd .btn{margin-bottom:28px}
@@ -250,28 +317,27 @@ about: {
       id: "who-i-am",
       label: "01 / WHO I AM",
       title: "A curious mind, driven by ideas.",
-      en: "I’m Abrar Hasan Sanim, a Business Studies student at Dhaka College, Bangladesh. I’m curious about how things work, why ideas matter and how knowledge can be transformed into something meaningful. I enjoy exploring technology, analysing problems and learning across different disciplines. I believe in thinking independently, staying curious and continuously developing myself.",
-      bn: "আমি আব্রার হাসান সানিম, বাংলাদেশের ঢাকা কলেজের ব্যবসায় শিক্ষা বিভাগের একজন শিক্ষার্থী। কোনো কিছু কীভাবে কাজ করে, একটি ধারণা কেন গুরুত্বপূর্ণ এবং জ্ঞানকে কীভাবে অর্থবহ কিছুতে রূপ দেওয়া যায়—এসব বিষয় আমাকে ভাবায়। প্রযুক্তি অন্বেষণ, সমস্যা বিশ্লেষণ এবং বিভিন্ন বিষয়ে জ্ঞান অর্জন করতে ভালো লাগে। স্বাধীনভাবে চিন্তা করা, কৌতূহল ধরে রাখা এবং নিজেকে প্রতিনিয়ত বিকশিত করাকেই আমি গুরুত্ব দিই।",
+      en: "I’m Abrar Hasan Sanim, a Business Studies student at Dhaka College, Bangladesh. I’m curious about how things work, why ideas matter and how knowledge can be transformed into something meaningful. I enjoy exploring technology, analysing problems and learning across different disciplines.",
+      bn: "আমি আব্রার হাসান সানিম, বাংলাদেশের ঢাকা কলেজের ব্যবসায় শিক্ষা বিভাগের একজন শিক্ষার্থী। কোনো কিছু কীভাবে কাজ করে, একটি ধারণা কেন গুরুত্বপূর্ণ এবং জ্ঞানকে কীভাবে অর্থবহ কিছুতে রূপ দেওয়া যায়—এসব বিষয় আমাকে ভাবায়। প্রযুক্তি অন্বেষণ, সমস্যা বিশ্লেষণ এবং বিভিন্ন বিষয়ে জ্ঞান অর্জন করতে ভালো লাগে।",
       keywords: ["Curiosity", "Independent Thinking", "Learning"]
     },
     {
       id: "what-i-do",
       label: "02 / WHAT I DO",
       title: "Turning ideas into tangible work.",
-      en: "I work across web development, software experimentation, graphic design and creative writing. I build websites and practical digital tools, create visual communication materials and develop written content. Through my involvement with Dhaka College Photography Club and Dhaka College Business Club, I also contribute to creative projects, digital platforms, content planning and team coordination.",
-      bn: "ওয়েব ডেভেলপমেন্ট, সফটওয়্যার নির্মাণের পরীক্ষা-নিরীক্ষা, গ্রাফিক ডিজাইন এবং সৃজনশীল লেখালেখি—বিভিন্ন ক্ষেত্রে কাজ করি। ওয়েবসাইট ও ব্যবহারিক ডিজিটাল টুল তৈরি, ভিজ্যুয়াল কনটেন্ট নির্মাণ এবং লেখালেখির পাশাপাশি ঢাকা কলেজ ফটোগ্রাফি ক্লাব ও ঢাকা কলেজ বিজনেস ক্লাবের বিভিন্ন সৃজনশীল প্রকল্প, ডিজিটাল প্ল্যাটফর্ম, কনটেন্ট পরিকল্পনা ও দলীয় সমন্বয়ের কাজেও যুক্ত আছি।",
+      en: "I work across web development, software experimentation, graphic design and creative writing. I build websites and practical digital tools, create visual communication materials and develop written content. Through my involvement with Dhaka College Photography Club and Dhaka College Business Club, I also contribute to creative projects, content planning and team coordination.",
+      bn: "ওয়েব ডেভেলপমেন্ট, সফটওয়্যার নির্মাণের পরীক্ষা-নিরীক্ষা, গ্রাফিক ডিজাইন এবং সৃজনশীল লেখালেখি—বিভিন্ন ক্ষেত্রে কাজ করি। ওয়েবসাইট ও ব্যবহারিক ডিজিটাল টুল তৈরি, ভিজ্যুয়াল কনটেন্ট নির্মাণ এবং লেখালেখির পাশাপাশি ঢাকা কলেজ ফটোগ্রাফি ক্লাব ও ঢাকা কলেজ বিজনেস ক্লাবের বিভিন্ন প্রকল্প ও দলীয় সমন্বয়ের কাজেও যুক্ত আছি।",
       keywords: ["Development", "Design", "Writing", "Leadership"]
     },
     {
-      id: "what-i-want-to-do",
+      id: "my-vision",
       label: "03 / WHAT I WANT TO DO",
       title: "Building beyond the ordinary.",
-      en: "I want to develop meaningful digital products, build solutions that address real-world problems and eventually establish an institution driven by innovation, knowledge and purpose. I aspire to combine technology, business thinking and leadership to create work that lasts beyond individual projects. For me, the goal is not simply to build more, but to build something that matters.",
-      bn: "আমি অর্থবহ ডিজিটাল পণ্য নির্মাণ করতে চাই, বাস্তব সমস্যার কার্যকর সমাধান তৈরি করতে চাই এবং ভবিষ্যতে উদ্ভাবন, জ্ঞান ও সুনির্দিষ্ট লক্ষ্যকে কেন্দ্র করে একটি প্রতিষ্ঠান গড়ে তুলতে চাই। প্রযুক্তি, ব্যবসায়িক চিন্তাভাবনা ও নেতৃত্বকে একত্র করে এমন কিছু নির্মাণ করতে চাই, যার প্রভাব ব্যক্তিগত প্রকল্পের সীমা ছাড়িয়ে যায়। আমার কাছে লক্ষ্য কেবল বেশি কিছু তৈরি করা নয়, বরং এমন কিছু তৈরি করা—যার সত্যিকারের মূল্য রয়েছে।",
-      keywords: ["Innovation", "Entrepreneurship", "Leadership", "Long-term Vision"]
+      en: "I want to develop meaningful digital products, build solutions that address real-world problems and eventually establish an institution driven by innovation, knowledge and purpose. I aspire to combine technology, business thinking and leadership to create work that lasts beyond individual projects.",
+      bn: "আমি অর্থবহ ডিজিটাল পণ্য নির্মাণ করতে চাই, বাস্তব সমস্যার কার্যকর সমাধান তৈরি করতে চাই এবং ভবিষ্যতে উদ্ভাবন, জ্ঞান ও সুনির্দিষ্ট লক্ষ্যকে কেন্দ্র করে একটি প্রতিষ্ঠান গড়ে তুলতে চাই। প্রযুক্তি, ব্যবসায়িক চিন্তাভাবনা ও নেতৃত্বকে একত্র করে দীর্ঘস্থায়ী প্রভাব তৈরি করতে চাই।",
+      keywords: ["Innovation", "Entrepreneurship", "Leadership"]
     }
   ],
-
   photo: "posterabrar.png"
 },
 
@@ -775,8 +841,65 @@ function render(){
  </section>`;
 
  const mq=`<div class="mq" aria-hidden="true"><div class="mt" id="mt">${[0,1].map(()=>[u('web'),u('sw'),u('po'),u('wr')].map(w=>`<span>${w}</span>`).join('')).join('').repeat(2)}</div></div>`;
- const man=t(C.about.manifesto).split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
- const sk=C.skills,about=sec('about','about',`<p class="man" id="man">${man}</p><div class="ab"><div>${C.about.bio.map(b=>`<p>${t(b)}</p>`).join('')}${I.cv?`<div class="bs"><a class="btn f mag" href="${I.cv}" download>${u('cv')}</a></div>`:''}</div>${C.about.photo?im(C.about.photo,nm,'4/5'):''}</div>${has('stats')?`<div class="stats">${C.stats.map(s=>`<div class="rv"><b data-n="${s.value}">${s.value}</b><span class="mono">${t(s.label)}</span></div>`).join('')}</div>`:''}<div class="sk">${[['design','design'],['development','dev'],['writing','wrt']].map(g=>`<div><h4 class="mono">${u(g[1])}</h4>${(sk[g[0]]||[]).map(x=>`<span class="chip">${t(x)}</span>`).join('')}</div>`).join('')}</div>`);
+const sk = C.skills;
+
+const about = sec(
+  'about',
+  'about',
+  `<div class="ab">
+    <div class="about-sections">
+      ${C.about.sections.map((s, i) => `
+        <details class="about-item" ${i === 0 ? 'open' : ''}>
+          <summary>
+            <span class="mono">${s.label}</span>
+            <h3 class="ser">${t(s.title)}</h3>
+            <span class="about-plus">+</span>
+          </summary>
+          <div class="about-content">
+            <p>${s[L] || s.en || ''}</p>
+            <div class="about-keywords">
+              ${(s.keywords || []).map(k =>
+                `<span class="chip">${k}</span>`
+              ).join('')}
+            </div>
+          </div>
+        </details>
+      `).join('')}
+
+      ${I.cv ? `
+        <div class="bs">
+          <a class="btn f mag" href="${I.cv}" download>
+            ${u('cv')}
+          </a>
+        </div>
+      ` : ''}
+    </div>
+
+    ${C.about.photo ? im(C.about.photo, nm, '4/5') : ''}
+  </div>
+
+  ${has('stats') ? `
+    <div class="stats">
+      ${C.stats.map(s => `
+        <div class="rv">
+          <b data-n="${s.value}">${s.value}</b>
+          <span class="mono">${t(s.label)}</span>
+        </div>
+      `).join('')}
+    </div>
+  ` : ''}
+
+  <div class="sk">
+    ${[['design','design'],['development','dev'],['writing','wrt']].map(g => `
+      <div>
+        <h4 class="mono">${u(g[1])}</h4>
+        ${(sk[g[0]] || []).map(x =>
+          `<span class="chip">${t(x)}</span>`
+        ).join('')}
+      </div>
+    `).join('')}
+  </div>`
+);
  const svc=has('services')?sec('services','svc',`<div class="sv">${C.services.map((s,i)=>`<div class="rv"><button data-a="sv" aria-expanded="false"><h3 class="d">${t(s.title)}</h3><span class="mono">${pad(i+1)}</span></button><div class="sd"><div><p>${t(s.text)}</p>${(s.deliverables||[]).map(d=>`<span class="chip">${t(d)}</span>`).join('')}<br>${$id(s.target)?`<a class="btn" href="#${s.target}" style="margin-top:14px">${u('see')}</a>`:''}</div></div></div>`).join('')}</div>`):'';
  function $id(x){return has(x)}
  const web=has('web')?sec('web','web',C.web.map((w,i)=>`<article class="wr rv" data-a="web" data-v="${i}" data-c="Open" tabindex="0" role="button" data-cv="${w.cover}" data-r="${w.ratio||'16/10'}"><span class="mono">${pad(i+1)}</span><h3 class="d">${t(w.title)}</h3><span class="mono mt2">${w.year} / ${t(w.role)} / ${w.stack.join(', ')}</span>${im(w.cover,t(w.title),w.ratio||'16/10','inl')}</article>`).join('')):'';

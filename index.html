@@ -1105,7 +1105,7 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  try{sessionStorage.setItem('intro2','1')}catch(e){}
  render();
  const bn=n=>Number(n).toLocaleString('bn-BD');
- const num=v=>`<b data-c="${parseInt(v)}" data-s="${v.includes('+')?'+':''}">০</b>`;
+ const num=v=>`<b data-c="${parseInt(v)}" data-s="+">০</b>`;
  const tx=(...l)=>`<div class="tx">${l.map((x,i)=>`<div style="--d:${i*.2}s">${x}</div>`).join('')}</div>`;
  const fan=a=>`<div class="art">${a.map((src,i)=>`<img src="${src}" alt="" style="--r:${(i-1)*11}deg;--x:${(i-1)*32}%;--d:${i*.18}s">`).join('')}</div>`;
  const slips=a=>`<div class="art">${a.map((x,i)=>`<p style="--r:${[-5,3,-2][i]}deg;--x:0px;--y:${8+i*30}%;--d:${i*.25}s">${x}</p>`).join('')}</div>`;

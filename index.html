@@ -301,7 +301,7 @@ main>section,.mq,footer{--bg:var(--p);--ink:#1b1014;--muted:#5d4a50;--accent:var
 .tn h3{color:var(--y)}.ln{width:4px}
 /* contact: a letter */
 #contact{--line:#1b101444;border:16px solid;border-image:repeating-linear-gradient(45deg,var(--r) 0 22px,var(--p) 22px 36px,#24427c 36px 58px,var(--p) 58px 72px) 16;background:repeating-linear-gradient(#0000 0 39px,#9bb5d944 39px 40px),var(--p)}
-#contact>.mono::after{content:" · প্রিয় দর্শক,";font-size:20px;text-transform:none}
+#contact>.mono::after{content:" · Dear Viewer,";font-size:20px;text-transform:none}
 footer{background:var(--k);--ink:#fff;--muted:#e8c9cf}
 /* scene change + props */
 main>section.go:not(#home){animation:iris 1s cubic-bezier(.6,0,.2,1)}
@@ -867,7 +867,7 @@ C.clubs=['Dhaka College Photography Club','Dhaka College Business Club'];
 C.stats[0].value=String(C.web.length+C.software.length);
 C.stats[1].value=String(C.posters.length);
 C.stats[2].value=String(C.clubs.length).padStart(2,'0');
-    const U={home:['Home','হোম'],about:['About','পরিচিতি'],work:['Work','কাজ'],writing:['Writing','লেখা'],contact:['Contact','যোগাযোগ'],hire:['Get in touch','যোগাযোগ'],view:['View my work','আমার কাজ'],talk:["Let's talk",'কথা বলি'],based:['Based in','অবস্থান'],ww:['Working worldwide','বিশ্বজুড়ে কাজ'],svc:['What I do','আমি যা করি'],web:['Websites','ওয়েবসাইট'],sw:['Software','সফটওয়্যার'],po:['Posters','পোস্টার'],wr:['Creative Writing','সৃজনশীল লেখা'],jo:['Journey','যাত্রা'],see:['See work','কাজ দেখুন'],cv:['Download CV','সিভি'],live:['Live site','লাইভ সাইট'],src:['Source','সোর্স'],docs:['Docs','ডকস'],all:['All','সব'],feat:['Key features','মূল ফিচার'],name:['Name','নাম'],mail:['Email','ইমেইল'],msg:['Message','বার্তা'],send:['Send','পাঠান'],copied:['Email copied','ইমেইল কপি হয়েছে'],link:['Link copied','লিংক কপি হয়েছে'],min:['min read','মিনিট'],close:['Close','বন্ধ'],prev:['Prev','আগে'],next:['Next','পরে'],fail:['Could not load this text.','লেখাটি লোড করা যায়নি।'],menu:['Menu','মেনু'],top:['Back to top','উপরে'],tools:['Tools','টুলস'],cat:['Category','বিভাগ'],role:['Role','ভূমিকা'],year:['Year','সাল'],stack:['Stack','স্ট্যাক'],tl:['Tools','টুলস'],design:['Design','ডিজাইন'],dev:['Development','ডেভেলপমেন্ট'],wrt:['Writing','লেখালেখি'],form:{
+    const U={home:['Home','হোম'],about:['About','পরিচিতি'],work:['Work','কাজ'],writing:['Writing','লেখালেখি'],contact:['Contact','যোগাযোগ'],hire:['Get in touch','যোগাযোগ'],view:['View my work','আমার কাজ'],talk:["Let's talk",'কথা বলি'],based:['Based in','অবস্থান'],ww:['Working worldwide','বিশ্বজুড়ে কাজ'],svc:['What I do','আমি যা করি'],web:['Websites','ওয়েবসাইট'],sw:['Software','সফটওয়্যার'],po:['Posters','পোস্টার'],wr:['Creative Writing','সৃজনশীল লেখা'],jo:['Journey','যাত্রা'],see:['See work','কাজ দেখুন'],cv:['Download CV','সিভি'],live:['Live site','লাইভ সাইট'],src:['Source','সোর্স'],docs:['Docs','ডকস'],all:['All','সব'],feat:['Key features','মূল ফিচার'],name:['Name','নাম'],mail:['Email','ইমেইল'],msg:['Message','বার্তা'],send:['Send','পাঠান'],copied:['Email copied','ইমেইল কপি হয়েছে'],link:['Link copied','লিংক কপি হয়েছে'],min:['min read','মিনিট'],close:['Close','বন্ধ'],prev:['Prev','আগে'],next:['Next','পরে'],fail:['Could not load this text.','লেখাটি লোড করা যায়নি।'],menu:['Menu','মেনু'],top:['Back to top','উপরে'],tools:['Tools','টুলস'],cat:['Category','বিভাগ'],role:['Role','ভূমিকা'],year:['Year','সাল'],stack:['Stack','স্ট্যাক'],tl:['Tools','টুলস'],design:['Design','ডিজাইন'],dev:['Development','ডেভেলপমেন্ট'],wrt:['Writing','লেখালেখি'],form:{
   poem:['Poem','কবিতা'],
   story:['Short story','গল্প'],
   essay:['Essay','প্রবন্ধ'],
@@ -1006,10 +1006,10 @@ const about = sec(
  const ft=`<footer class="mono"><span>(c) ${new Date().getFullYear()} ${nm}</span><a href="?intro">আমার গল্প দেখো</a><a href="#home" data-a="top">${u('top')}</a></footer>`;
  /* insight map: one root, four branches, real work at the ends */
  const chip=(a,i,x)=>`<button data-a="${a}" data-v="${i}">${x}</button>`,lnk=(h,x)=>`<a href="#${h}">${x}</a>`;
- const BR=[['লেখা','যা বুঝি, ভাষায় ধরি।',C.writing.map((w,i)=>chip('wr',i,t(w.title))).join('')],
-  ['ডিজাইন','ভাবনাকে চোখে দেখাই।',C.posters.slice(0,5).map((p,i)=>chip('po',i,t(p.title))).join('')+lnk('posters','সব পোস্টার')],
-  ['কোড','ভাবনাকে ব্যবহারযোগ্য করি।',C.web.map((w,i)=>chip('web',i,t(w.title))).join('')+C.software.map(x=>lnk('software',x.name)).join('')],
-  ['নেতৃত্ব','দল নিয়ে কাজ এগিয়ে নিই।',lnk('journey','ফটোগ্রাফি ক্লাব')+lnk('journey','বিজনেস ক্লাব')]];
+ const BR=[['লেখালেখি','',C.writing.map((w,i)=>chip('wr',i,t(w.title))).join('')],
+  ['ডিজাইন','',C.posters.slice(0,5).map((p,i)=>chip('po',i,t(p.title))).join('')+lnk('posters','সব পোস্টার')],
+  ['কোড','',C.web.map((w,i)=>chip('web',i,t(w.title))).join('')+C.software.map(x=>lnk('software',x.name)).join('')],
+  ['লিডারশীপ','',lnk('journey','ফটোগ্রাফি ক্লাব')+lnk('journey','বিজনেস ক্লাব')]];
  const mapSec=`<section id="map" aria-labelledby="h-map"><div class="sh"><h2 id="h-map" class="d">${L==='bn'?'এক সুতোয়':'One thread'}</h2></div><div class="mp"><p class="root">কৌতূহল</p><div class="brs">${BR.map((b,i)=>`<button class="br ${i===2?'on':''}" data-a="mp" data-v="${i}" aria-pressed="${i===2}"><b>${b[0]}</b><span>${b[1]}</span></button>`).join('')}</div>${BR.map((b,i)=>`<div class="lv" ${i===2?'':'hidden'}>${b[2]}</div>`).join('')}</div></section>`;
  $('#app').innerHTML=nav+`<main>${hero}${mq}${about}${mapSec}${svc}${web}${sw}${po}${wr}${jo}${ct}</main>`+ft;
  init();

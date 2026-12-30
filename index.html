@@ -1113,7 +1113,7 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  const S=[
   ['#e31b3d','#fff','#ffd21f',tx('<h2>হ্যালো!<br>আমি আবরার।</h2>','ঢাকা কলেজে পড়ি।<br>সবকিছু কীভাবে কাজ করে, সেই ভাবনা আমাকে টানে।')+`<div class="art"><img class="me" src="${C.hero.portrait}" alt="${I.name}" style="--r:0deg;--x:0px"></div>`],
   ['#fffaf0','#1b1014','#e31b3d',tx('<h2>প্রথমে প্রশ্ন করি।</h2>','তারপর যা বুঝি, লিখে ফেলি।')+slips(C.writing.map(w=>t(w.title))),'note'],
-  ['#ffc814','#1b1014','#c4112f',tx('<h2>ভাবনাকে চোখে<br>দেখাতে চাই।</h2>','তাই ডিজাইন করি',num(String(C.stats[1].value)+'+'),'পোস্টার আর ভিজ্যুয়াল')+fan(['poster3.png','poster9.png','poster1.png'])],
+  ['#ffc814','#1b1014','#c4112f',tx('<h2>ভাবনাকে চোখে<br>দেখাতে চাই।</h2>','তাই ডিজাইন করি',num(C.stats[1].value),'পোস্টার আর ভিজ্যুয়াল')+fan(['poster3.png','poster9.png','poster1.png'])],
   ['#150a0d','#fff','#ffd21f',tx('<h2>আর কাজে<br>লাগাতে কোড।</h2>',`${bn(C.web.length)}টা ওয়েবসাইট, ${bn(C.software.length)}টা অ্যাপ`)+fan([C.web[0].cover,C.software[0].image,C.web[1].cover])],
   ['#8d0f28','#fff','#ffd21f',tx('<h2>আবার ক্লাবিংয়েও <br>কিন্তু আছি।</h2>','General Secretary, DCPC<br>Sub EC member, DCBC')+slips(['Team Co-ordination','Content Planning','Creative Work']),'note'],
   ['#fffaf0','#1b1014','#e31b3d',tx('আমার লক্ষ্য','<h2>শিখি, চিন্তা করি,<br>কিছু তৈরির চেষ্টা করি</h2>','Something FOR the FUTURE')],
@@ -1132,7 +1132,7 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
   while(stage.children.length>2)stage.firstChild.remove();
   bars.forEach((x,k)=>{x.className='';void x.offsetWidth;x.className=k<i?'was':k===i?'now':''});
   const[x,y,r]=spot[i];fly.style.translate=`${x*innerWidth}px ${y*innerHeight}px`;fly.style.rotate=r+'deg';whoosh();
-  $$('[data-c]',el).forEach(n=>{const to=+n.dataset.c,t0=performance.now()+500;(function f(now){const k=Math.min(1,Math.max(0,(now-t0)/1400));n.textContent=bn(Math.round(to*(1-(1-k)**3)))+(k===1?n.dataset.s:'');k<1&&n.isConnected&&requestAnimationFrame(f)})(t0-500)})
+  $$('[data-c]',el).forEach(n=>{const to=+n.dataset.c,t0=performance.now()+500;(function f(now){const k=Math.min(1,Math.max(0,(now-t0)/1400));n.textContent=bn(Math.round(to*(1-(1-k)**3)))+(n.dataset.s||'');k<1&&n.isConnected&&requestAnimationFrame(f)})(t0-500)})
  }
  function finish(){ac.abort();document.body.style.overflow='';document.body.classList.add('ready');box.remove();au&&au.close();hashOpen()}
  const opt={signal:ac.signal};

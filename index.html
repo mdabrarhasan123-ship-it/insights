@@ -406,7 +406,7 @@ about: {
       label: "01 / WHO I AM",
       title: "A curious mind, driven by ideas.",
       en: "I’m Abrar Hasan Sanim, a Business Studies student at Dhaka College, Bangladesh. I’m curious about how things work, why ideas matter and how knowledge can be transformed into something meaningful. I enjoy exploring technology, analysing problems and learning across different disciplines.",
-      bn: "আমি আব্রার হাসান সানিম, বাংলাদেশের ঢাকা কলেজের ব্যবসায় শিক্ষা বিভাগের একজন শিক্ষার্থী। কোনো কিছু কীভাবে কাজ করে, একটি ধারণা কেন গুরুত্বপূর্ণ এবং জ্ঞানকে কীভাবে অর্থবহ কিছুতে রূপ দেওয়া যায়—এসব বিষয় আমাকে ভাবায়। প্রযুক্তি অন্বেষণ, সমস্যা বিশ্লেষণ এবং বিভিন্ন বিষয়ে জ্ঞান অর্জন করতে ভালো লাগে।",
+      bn: "আমি আবরার হাসান সানিম, ঢাকা কলেজের Business Studies বিভাগের একজন শিক্ষার্থী। কোনো কিছু কীভাবে কাজ করে, একটি ধারণা কেন গুরুত্বপূর্ণ এবং জ্ঞানকে কীভাবে অর্থবহ কিছুতে রূপ দেওয়া যায়—এসব বিষয় আমাকে ভাবায়। প্রযুক্তি অন্বেষণ, সমস্যা বিশ্লেষণ এবং বিভিন্ন বিষয়ে জ্ঞান অর্জন করতে ভালো লাগে।",
       keywords: ["Curiosity", "Independent Thinking", "Learning"]
     },
     {
@@ -1111,13 +1111,13 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  const slips=a=>`<div class="art">${a.map((x,i)=>`<p style="--r:${[-5,3,-2][i]}deg;--x:0px;--y:${8+i*30}%;--d:${i*.25}s">${x}</p>`).join('')}</div>`;
  /* [background, text, accent, html, extra class] : edit the story here */
  const S=[
-  ['#e31b3d','#fff','#ffd21f',tx('<h2>হ্যালো!<br>আমি আব্রার।</h2>','ঢাকা কলেজে ব্যবসায় শিক্ষা পড়ি।<br>জিনিস কীভাবে কাজ করে, সেটা আমাকে টানে।')+`<div class="art"><img class="me" src="${C.hero.portrait}" alt="${I.name}" style="--r:0deg;--x:0px"></div>`],
+  ['#e31b3d','#fff','#ffd21f',tx('<h2>হ্যালো!<br>আমি আবরার।</h2>','ঢাকা কলেজেপড়ি।<br>সবকিছু কীভাবে কাজ করে, সেই ভাবনা আমাকে টানে।')+`<div class="art"><img class="me" src="${C.hero.portrait}" alt="${I.name}" style="--r:0deg;--x:0px"></div>`],
   ['#fffaf0','#1b1014','#e31b3d',tx('<h2>প্রথমে প্রশ্ন করি।</h2>','তারপর যা বুঝি, লিখে ফেলি।')+slips(C.writing.map(w=>t(w.title))),'note'],
-  ['#ffc814','#1b1014','#c4112f',tx('<h2>ভাবনাকে চোখে<br>দেখাতে চাই।</h2>','তাই ডিজাইন করি',num(C.stats[1].value),'পোস্টার আর ভিজ্যুয়াল')+fan(['poster3.png','poster9.png','poster1.png'])],
+  ['#ffc814','#1b1014','#c4112f',tx('<h2>ভাবনাকে চোখে<br>দেখাতে চাই।</h2>','তাই ডিজাইন করি',num(C.stats[1].value)+'+','পোস্টার আর ভিজ্যুয়াল')+fan(['poster3.png','poster9.png','poster1.png'])],
   ['#150a0d','#fff','#ffd21f',tx('<h2>আর কাজে<br>লাগাতে কোড।</h2>',`${bn(C.web.length)}টা ওয়েবসাইট, ${bn(C.software.length)}টা অ্যাপ`)+fan([C.web[0].cover,C.software[0].image,C.web[1].cover])],
-  ['#8d0f28','#fff','#ffd21f',tx('<h2>একা নয়,<br>দল নিয়ে।</h2>','ফটোগ্রাফি ক্লাবের সাধারণ সম্পাদক,<br>বিজনেস ক্লাবেও কাজ করি।')+slips(['দলীয় সমন্বয়','কনটেন্ট পরিকল্পনা','সৃজনশীল উদ্যোগ']),'note'],
-  ['#fffaf0','#1b1014','#e31b3d',tx('যেদিকে যাচ্ছি','<h2>উদ্ভাবন আর জ্ঞাননির্ভর<br>একটা প্রতিষ্ঠান।</h2>','যা একেকটা প্রজেক্টের চেয়ে বেশি দিন টিকবে।')],
-  ['#ffc814','#1b1014','#c4112f',tx('<h2>কৌতূহল → ভাবনা →<br>ডিজাইন → কোড</h2>','সবগুলো একই সুতোয় গাঁথা।','<div class="go"><button data-i="skip">ভেতরে চলো</button><button data-i="again">আবার দেখো</button></div>')]
+  ['#8d0f28','#fff','#ffd21f',tx('<h2>আবার ক্লাবিংয়েও <br>কিন্তু আছি।</h2>','General Secretary, DCPC<br>Sub EC member, DCBC')+slips(['Team Co-ordination','Content Planning','Creative Work']),'note'],
+  ['#fffaf0','#1b1014','#e31b3d',tx('আমার লক্ষ্য','<h2>শিখি, চিন্তা করি,<br>কিছু তৈরির চেষ্টা করি</h2>','Something FOR the FUTURE')],
+  ['#ffc814','#1b1014','#c4112f',tx('<h2>কৌতূহল → ভাবনা →<br>ডিজাইন → কোড</h2>','সবগুলো কিন্তু একই সুতোয় গাঁথা।','<div class="go"><button data-i="skip">ভেতরে চলো</button><button data-i="again">আবার দেখো</button></div>')]
  ];
  box.innerHTML=`<div id="stage"></div><div class="bars">${S.map(()=>'<i></i>').join('')}</div><div class="ibar"><button data-i="snd"></button><button data-i="skip">Skip</button></div><svg class="fly" viewBox="0 0 64 48" aria-hidden="true"><path d="M2 20L62 2 44 46 30 32Z" fill="#fff"/><path d="M62 2L30 32 28 44 24 27Z" fill="#c9c9d4"/></svg>`;
  box.hidden=false;box.tabIndex=-1;box.focus();document.body.style.overflow='hidden';

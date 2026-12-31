@@ -1125,7 +1125,54 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  const stage=$('#stage'),fly=$('.fly',box),bars=$$('.bars i',box),ac=new AbortController();
  let cur=0,au=null,snd=ST.g('snd')==='1',down=0;
  const label=()=>$('[data-i=snd]',box).textContent=snd?'Sound on':'Sound off';
- function whoosh(){if(!snd)return;try{au=au||new AudioContext();au.resume();const n=au.currentTime,o=au.createOscillator(),g=au.createGain();o.type='triangle';o.frequency.setValueAtTime(220,n);o.frequency.exponentialRampToValueAtTime(880,n+.35);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+.45);o.connect(g).connect(au.destination);o.start(n);o.stop(n+.45)}catch(e){}}
+function whoosh() {
+  if (!snd) return;
+
+  try {
+    au = au || new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+    if (au.state !== 'running') au.resume();
+
+    const now = au.currentTime;
+
+    const osc = au.createOscillator();
+    const filter = au.createBiquadFilter();
+    const gain = au.createGain();
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(400, now);
+    filter.frequency.exponentialRampToValueAtTime(
+      3200, now + 0.38
+    );
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(90, now);
+    osc.frequency.exponentialRampToValueAtTime(
+      520, now + 0.38
+    );
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(
+      0.09, now + 0.12
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001, now + 0.5
+    );
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(au.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.52);
+
+  } catch (e) {
+    console.warn('Intro audio:', e);
+  }
+}
  const spot=[[.78,.16,-10],[.12,.78,14],[.8,.72,-28],[.1,.14,8],[.82,.2,20],[.14,.8,-16],[.72,.12,-8]];
  function go(i){
   if(i>=S.length||i<0)return;cur=i;const[b,f,a,h,c]=S[i];
@@ -1171,41 +1218,451 @@ function boot(){render();document.body.classList.add('ready');hashOpen()}
  new ResizeObserver(()=>build()).observe($('#app'));
 })();
 </script><script>
-/* ===== site-wide sound effects ===== */
-(function(){
- let on=ST.g('snd')==='1',ac=null,out=null,nz=null,lastHover=null,sec='home',secAt=0,typed=0;
- const btn=document.createElement('button');btn.type='button';btn.className='btn sndb';document.body.appendChild(btn);
- const label=()=>{btn.textContent=on?'Sound on':'Sound off';btn.setAttribute('aria-pressed',on)};label();
- function unlock(){if(!on)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.6;out.connect(ac.destination);
-   nz=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-   if(ac.state!=='running')ac.resume()}catch(e){ac=null}}
- const ready=()=>on&&ac&&ac.state==='running'&&!document.getElementById('intro')&&!document.hidden;
- const env=(v,len,at)=>{const g=ac.createGain();g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(v,at+Math.min(.02,len/3));g.gain.exponentialRampToValueAtTime(.001,at+len);g.connect(out);return g};
- const tone=(f,to,len,v,delay=0,type='sine')=>{if(!ready())return;const n=ac.currentTime+delay,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+len);o.connect(env(v,len,n));o.start(n);o.stop(n+len)};
- const air=(a,b,len,v)=>{if(!ready())return;const n=ac.currentTime,src=ac.createBufferSource(),f=ac.createBiquadFilter();src.buffer=nz;f.type='bandpass';f.frequency.setValueAtTime(a,n);f.frequency.exponentialRampToValueAtTime(b,n+len);src.connect(f).connect(env(v,len,n));src.start(n);src.stop(n+len)};
- const S={
-  hover:()=>tone(1500,1300,.05,.05),
-  click:()=>tone(600,300,.09,.25,0,'triangle'),
-  open:()=>air(300,2600,.4,.25),
-  close:()=>air(2200,300,.3,.2),
-  expand:()=>tone(320,640,.18,.2,0,'triangle'),
-  done:()=>[660,880,1320].forEach((f,i)=>tone(f,f,.3,.15,i*.07)),
-  section:()=>air(500,1100,.35,.07),
-  type:()=>tone(2200,1800,.025,.04,0,'square')
- };
- ['pointerdown','keydown'].forEach(k=>addEventListener(k,unlock,true));
- addEventListener('sndchange',()=>{on=ST.g('snd')==='1';label();unlock()});
- btn.addEventListener('click',()=>{on=!on;ST.s('snd',on?'1':'0');label();unlock();setTimeout(S.done,60)});
- document.addEventListener('click',e=>{const el=e.target.closest('a,button,[data-a]');if(!el||el===btn||el.closest('#intro'))return;const a=el.dataset.a;
-  if(a==='th')S.done();else if(a==='sv'||a==='sw')S.expand();else if(a==='cp'||a==='cl')S.done();
-  else if(a==='x'||((a==='web'||a==='wr')&&!el.closest('#ov')))return;else if(a==='po'&&!el.closest('#ov'))return;else S.click()},true);
- new MutationObserver(()=>ov.hidden?S.close():S.open()).observe(ov,{attributes:true,attributeFilter:['hidden']});
- document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('a,button,.wr,.wi,.po');if(el&&el!==lastHover)S.hover();lastHover=el});
- addEventListener('scroll',()=>{let now='home';document.querySelectorAll('main>section').forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.5)now=x.id});
-  if(now!==sec&&Date.now()-secAt>400){sec=now;secAt=Date.now();S.section()}},{passive:true});
- document.addEventListener('input',e=>{if(e.target.closest('#cf')&&Date.now()-typed>60){typed=Date.now();S.type()}});
- document.addEventListener('submit',()=>S.done(),true);
+
+/* =====================================================
+   AHS AUDIO ENGINE v2.0
+   Procedural | Spatial | Layered | Adaptive
+===================================================== */
+
+(function () {
+  let on = ST.g('snd') === '1';
+  let ac = null;
+  let master = null;
+  let compressor = null;
+  let noise = null;
+  let lastHover = 0;
+  let lastType = 0;
+  let sec = 'home';
+  let secAt = 0;
+  let lastTarget = null;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn sndb';
+  btn.setAttribute('aria-label', 'Toggle sound');
+  document.body.appendChild(btn);
+
+  const label = () => {
+    btn.textContent = on ? 'Sound on' : 'Sound off';
+    btn.setAttribute('aria-pressed', String(on));
+  };
+
+  label();
+
+  // Audio system initialization
+  function unlock() {
+    if (!on) return;
+
+    try {
+      if (!ac) {
+        const Audio = window.AudioContext ||
+                      window.webkitAudioContext;
+
+        if (!Audio) return;
+
+        ac = new Audio();
+
+        master = ac.createGain();
+        master.gain.value = 0;
+
+        compressor = ac.createDynamicsCompressor();
+        compressor.threshold.value = -22;
+        compressor.knee.value = 20;
+        compressor.ratio.value = 4;
+        compressor.attack.value = 0.008;
+        compressor.release.value = 0.2;
+
+        master.connect(compressor);
+        compressor.connect(ac.destination);
+
+        // Noise generator
+        noise = ac.createBuffer(
+          1,
+          ac.sampleRate,
+          ac.sampleRate
+        );
+
+        const data = noise.getChannelData(0);
+
+        for (let i = 0; i < data.length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+
+      if (ac.state !== 'running') {
+        ac.resume();
+      }
+
+      const now = ac.currentTime;
+
+      master.gain.cancelScheduledValues(now);
+      master.gain.setTargetAtTime(
+        0.72,
+        now,
+        0.12
+      );
+
+    } catch (e) {
+      console.warn('Audio initialization failed:', e);
+    }
+  }
+
+  function ready() {
+    return (
+      on &&
+      ac &&
+      ac.state === 'running' &&
+      !document.hidden &&
+      !document.getElementById('intro')
+    );
+  }
+
+  // Envelope
+  function envelope(volume, duration, time, release = 0.08) {
+    const gain = ac.createGain();
+
+    gain.gain.setValueAtTime(0.0001, time);
+
+    gain.gain.exponentialRampToValueAtTime(
+      Math.max(volume, 0.0002),
+      time + Math.min(0.025, duration / 3)
+    );
+
+    gain.gain.setTargetAtTime(
+      0.0001,
+      time + duration * 0.65,
+      release
+    );
+
+    gain.connect(master);
+
+    return gain;
+  }
+
+  // Frequency-based synthesizer
+  function tone(
+    start,
+    end,
+    duration,
+    volume = 0.08,
+    delay = 0,
+    type = 'sine',
+    pan = 0
+  ) {
+    if (!ready()) return;
+
+    const now = ac.currentTime + delay;
+
+    const osc = ac.createOscillator();
+    const gain = envelope(
+      volume,
+      duration,
+      now
+    );
+
+    const stereo = ac.createStereoPanner();
+
+    osc.type = type;
+
+    osc.frequency.setValueAtTime(start, now);
+
+    osc.frequency.exponentialRampToValueAtTime(
+      Math.max(1, end),
+      now + duration
+    );
+
+    stereo.pan.setValueAtTime(pan, now);
+
+    osc.connect(gain);
+    gain.connect(stereo);
+    stereo.connect(master);
+
+    // Avoid double routing
+    gain.disconnect();
+    osc.connect(envelope(volume, duration, now))
+       .connect(stereo);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.04);
+  }
+
+  // Filtered noise / cinematic air
+  function air(
+    start,
+    end,
+    duration,
+    volume = 0.06,
+    delay = 0,
+    pan = 0
+  ) {
+    if (!ready()) return;
+
+    const now = ac.currentTime + delay;
+
+    const src = ac.createBufferSource();
+    const filter = ac.createBiquadFilter();
+    const gain = ac.createGain();
+    const stereo = ac.createStereoPanner();
+
+    src.buffer = noise;
+
+    filter.type = 'bandpass';
+    filter.Q.value = 0.65;
+
+    filter.frequency.setValueAtTime(start, now);
+    filter.frequency.exponentialRampToValueAtTime(
+      end,
+      now + duration
+    );
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(
+      volume,
+      now + duration * 0.3
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + duration
+    );
+
+    stereo.pan.value = pan;
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(stereo);
+    stereo.connect(master);
+
+    src.start(now);
+    src.stop(now + duration + 0.05);
+  }
+
+  // Mechanical impact
+  function impact() {
+    tone(180, 65, 0.075, 0.12, 0, 'triangle');
+    tone(900, 320, 0.045, 0.035, 0.015, 'sine');
+  }
+
+  // Premium interaction sound library
+  const FX = {
+
+    hover() {
+      tone(1450, 1150, 0.045, 0.025, 0, 'sine');
+    },
+
+    click() {
+      impact();
+      tone(420, 260, 0.11, 0.045, 0.015, 'sine');
+    },
+
+    open() {
+      air(180, 2400, 0.38, 0.09, 0, -0.4);
+      tone(260, 760, 0.25, 0.035, 0.04, 'sine', 0.3);
+    },
+
+    close() {
+      air(2300, 180, 0.32, 0.07, 0, 0.4);
+      tone(650, 180, 0.2, 0.035, 0, 'sine');
+    },
+
+    expand() {
+      tone(280, 480, 0.13, 0.06, 0, 'triangle');
+      tone(580, 900, 0.17, 0.035, 0.07, 'sine');
+    },
+
+    collapse() {
+      tone(720, 350, 0.17, 0.045, 0, 'triangle');
+    },
+
+    done() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+
+      notes.forEach((frequency, i) => {
+        tone(
+          frequency,
+          frequency * 0.995,
+          0.48,
+          0.065,
+          i * 0.075,
+          'sine',
+          i % 2 ? 0.18 : -0.18
+        );
+      });
+    },
+
+    section() {
+      air(350, 1800, 0.48, 0.045, 0, -0.5);
+      tone(420, 620, 0.35, 0.025, 0.08, 'sine', 0.5);
+    },
+
+    type() {
+      tone(1800, 1300, 0.018, 0.018, 0, 'square');
+    },
+
+    navigation() {
+      air(2500, 300, 0.28, 0.065);
+      tone(350, 700, 0.22, 0.035, 0.02);
+    },
+
+    lightbox() {
+      air(200, 3000, 0.48, 0.1, 0, -0.5);
+      tone(480, 960, 0.32, 0.045, 0.05, 'sine', 0.4);
+    }
+  };
+
+  // Browser audio permission
+  ['pointerdown', 'keydown'].forEach(event => {
+    addEventListener(event, unlock, true);
+  });
+
+  // Sound preference synchronization
+  addEventListener('sndchange', () => {
+    on = ST.g('snd') === '1';
+    label();
+
+    if (on) unlock();
+    else if (master && ac) {
+      master.gain.setTargetAtTime(
+        0,
+        ac.currentTime,
+        0.04
+      );
+    }
+  });
+
+  // Main sound toggle
+  btn.addEventListener('click', () => {
+    on = !on;
+
+    ST.s('snd', on ? '1' : '0');
+    label();
+
+    if (on) {
+      unlock();
+      setTimeout(() => FX.done(), 180);
+    } else if (master && ac) {
+      master.gain.setTargetAtTime(
+        0,
+        ac.currentTime,
+        0.04
+      );
+    }
+  });
+
+  // Button and link interactions
+  document.addEventListener('click', e => {
+    const el = e.target.closest('a,button,[data-a]');
+
+    if (!el || el === btn || el.closest('#intro')) return;
+
+    const action = el.dataset.a;
+
+    if (action === 'th') FX.done();
+    else if (action === 'sv' || action === 'sw') FX.expand();
+    else if (action === 'cp' || action === 'cl') FX.done();
+    else if (action === 'x') FX.close();
+    else if (action === 'po' && el.closest('#ov')) FX.lightbox();
+    else if (
+      action === 'web' ||
+      action === 'wr' ||
+      action === 'po'
+    ) return;
+    else FX.click();
+
+  }, true);
+
+  // Modal detection
+  new MutationObserver(() => {
+    if (!ready()) return;
+
+    ov.hidden ? FX.close() : FX.open();
+
+  }).observe(ov, {
+    attributes: true,
+    attributeFilter: ['hidden']
+  });
+
+  // Smart hover detection with debounce
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+
+    const el = e.target.closest(
+      'a,button,.wr,.wi,.po'
+    );
+
+    if (!el || el === lastTarget) return;
+
+    lastTarget = el;
+
+    const now = performance.now();
+
+    if (now - lastHover < 90) return;
+
+    lastHover = now;
+    FX.hover();
+
+  }, { passive: true });
+
+  document.addEventListener('pointerout', e => {
+    if (
+      lastTarget &&
+      !e.relatedTarget?.closest?.(
+        'a,button,.wr,.wi,.po'
+      )
+    ) {
+      lastTarget = null;
+    }
+  });
+
+  // Section transition detection
+  addEventListener('scroll', () => {
+    let current = 'home';
+
+    document.querySelectorAll('main>section').forEach(section => {
+      if (section.getBoundingClientRect().top < innerHeight * 0.5) {
+        current = section.id;
+      }
+    });
+
+    const now = Date.now();
+
+    if (current !== sec && now - secAt > 450) {
+      sec = current;
+      secAt = now;
+      FX.section();
+    }
+
+  }, { passive: true });
+
+  // Typing feedback
+  document.addEventListener('input', e => {
+    if (!e.target.closest('#cf')) return;
+
+    const now = performance.now();
+
+    if (now - lastType > 85) {
+      lastType = now;
+      FX.type();
+    }
+  });
+
+  // Form submission feedback
+  document.addEventListener('submit', () => {
+    FX.done();
+  }, true);
+
+  // Suspend audio when tab is hidden
+  document.addEventListener('visibilitychange', () => {
+    if (!ac) return;
+
+    if (document.hidden) {
+      ac.suspend();
+    } else if (on) {
+      unlock();
+    }
+  });
+
 })();
+
 </script><script>
 /* ===== scene props, scene change, story bar ===== */
 (function(){
